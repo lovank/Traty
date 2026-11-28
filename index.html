@@ -300,6 +300,18 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
   </div>
 </div>
 
+<div class="ov" id="walletOv">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kTitle">
+    <div class="grab"></div>
+    <div class="snav"><button id="kCancel">Отменить</button><b id="kTitle"></b><span class="sp"></span></div>
+    <div class="amtbox"><div class="hint" id="kNow"></div><div class="amt zero num" id="kDisp" aria-live="polite">0<small>₽</small></div><div class="hint" id="kHint"></div></div>
+    <div class="seg" id="kSeg"><button data-m="add" class="on">Пополнить</button><button data-m="set">Изменить сумму</button></div>
+    <div class="keys" id="kKeys"></div>
+    <button class="primary" id="kSave" disabled>Пополнить</button>
+    <button class="destroy" id="kDel">Удалить кошелёк</button>
+  </div>
+</div>
+
 <div class="ov" id="wheelOv">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
     <div class="grab"></div>
@@ -400,19 +412,8 @@ function renderWallets(){
     +(wallets.length?'':`<button class="wcard add" id="addWalletCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить кошелёк</button>`);
   $('wallets').classList.toggle('one',!wallets.length);
   const all=wallets.reduce((s,w)=>s+w.balance,0);
-  $('wsum').textContent=wallets.length>1?`Всего: ${fmt(all)}`:(wallets.length?'Нажми на кошелёк, чтобы изменить сумму':'Добавь кошелёк — траты будут списываться с него');
-  $('wallets').querySelectorAll('[data-w]').forEach(el=>el.onclick=async()=>{
-    const w=wallets.find(x=>x.id===el.dataset.w);
-    const r=await dlg({title:w.name,text:'Сколько здесь сейчас денег?',fields:[{num:true,val:Math.round(w.balance)}],ok:'Сохранить',extra:'Удалить кошелёк'});
-    if(r==='extra'){
-      if(!await dlg({title:`Удалить «${w.name}»?`,text:'Траты останутся в истории.',ok:'Удалить',danger:true}))return;
-      wallets=wallets.filter(x=>x.id!==w.id);save('traty_wallets',wallets);
-      if(selW===w.id)selW=wallets.length?wallets[0].id:'';
-      renderWallets();render();return;
-    }
-    if(!r)return;const n=num(r[0]);if(isNaN(n))return info('Введи сумму числом');
-    w.balance=n;save('traty_wallets',wallets);renderWallets();
-  });
+  $('wsum').textContent=wallets.length>1?`Всего: ${fmt(all)}`:(wallets.length?'Нажми на кошелёк, чтобы пополнить или изменить сумму':'Добавь кошелёк — траты будут списываться с него');
+  $('wallets').querySelectorAll('[data-w]').forEach(el=>el.onclick=()=>openWallet(el.dataset.w));
   const newWallet=async()=>{
     const r=await dlg({title:'Новый кошелёк',fields:[{label:'Назови кошелёк',ph:'Например, Наличные'},{label:'Сколько там сейчас',ph:'0 ₽',num:true}],ok:'Добавить'});
     if(!r)return;const name=r[0].trim();if(!name)return info('Введи название кошелька');
@@ -550,22 +551,23 @@ function renderChips(){
 /* Сумма и цифровая клавиатура */
 let amtStr='',editId=null;
 const amtValue=()=>num(amtStr)||0;
-function buildKeys(){
+function buildKeys(el,fn){
   const del='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10a2 2 0 012 2v10a2 2 0 01-2 2H9l-6-7 6-7z"/><path d="M13 10l4 4M17 10l-4 4"/></svg>';
-  $('keys').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','del'].map(k=>k==='del'
+  el.innerHTML=['1','2','3','4','5','6','7','8','9',',','0','del'].map(k=>k==='del'
     ?`<button class="key" data-k="del" aria-label="Стереть">${del}</button>`:`<button class="key" data-k="${k}">${k}</button>`).join('');
-  $('keys').onclick=e=>{const b=e.target.closest('[data-k]');if(b)press(b.dataset.k)};
+  el.onclick=e=>{const b=e.target.closest('[data-k]');if(b)fn(b.dataset.k)};
 }
-function press(k){
-  if(k==='del')amtStr=amtStr.slice(0,-1);
-  else if(k===','){if(!amtStr.includes(','))amtStr=(amtStr||'0')+','}
-  else if(amtStr==='0')amtStr=k;
-  else{const [a,b]=amtStr.split(',');if(b!==undefined?b.length>=2:a.length>=8)return;amtStr+=k}
-  paintAmt();
+function nextAmt(s,k){
+  if(k==='del')return s.slice(0,-1);
+  if(k===',')return s.includes(',')?s:(s||'0')+',';
+  if(s==='0')return k;
+  const [a,b]=s.split(',');
+  return (b!==undefined?b.length>=2:a.length>=8)?s:s+k;
 }
+const fmtAmt=s=>{const [a,b]=s.split(',');return (a?Number(a).toLocaleString('ru-RU'):'0')+(b!==undefined?','+b:'')};
+function press(k){amtStr=nextAmt(amtStr,k);paintAmt()}
 function paintAmt(){
-  const [a,b]=amtStr.split(',');
-  const shown=(a?Number(a).toLocaleString('ru-RU'):'0')+(b!==undefined?','+b:'');
+  const shown=fmtAmt(amtStr);
   const el=$('amtDisp');el.className='amt num'+(amtStr?'':' zero');
   el.innerHTML=esc(shown)+'<small>₽</small>';
   $('addBtn').disabled=!(amtValue()>0);
@@ -626,6 +628,50 @@ $('delBtn').onclick=async()=>{
   items=items.filter(i=>i.id!==it.id);save('traty_items',items);closeSheet();render();
 };
 
+/* Кошелёк: пополнить или изменить общую сумму */
+let kId=null,kMode='add',kStr='';
+const r2=x=>Math.round(x*100)/100;
+const kPress=k=>{kStr=nextAmt(kStr,k);paintWallet()};
+function openWallet(id){
+  if(!wallets.find(w=>w.id===id))return;
+  kId=id;kMode='add';kStr='';
+  paintWallet();
+  $('walletOv').classList.add('open');
+}
+function closeWallet(){$('walletOv').classList.remove('open')}
+function paintWallet(){
+  const w=wallets.find(x=>x.id===kId);if(!w)return;
+  const v=num(kStr)||0,has=kStr!=='',add=kMode==='add';
+  $('kTitle').textContent=w.name;
+  document.querySelectorAll('#kSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===kMode));
+  $('kNow').textContent=`Сейчас в кошельке: ${fmt(w.balance)}`;
+  const el=$('kDisp');el.className='amt num'+(has?'':' zero');
+  el.innerHTML=esc(has?(add?'+':'')+fmtAmt(kStr):(add?'+0':fmtAmt(String(Math.round(w.balance)).replace('-',''))))+'<small>₽</small>';
+  let hint='';
+  if(add)hint=v>0?`Станет ${fmt(r2(w.balance+v))}`:'Сколько денег ты добавляешь?';
+  else hint=has?`${v>=w.balance?'+':'−'}${fmt(Math.abs(v-w.balance))} к текущей сумме`:'Введи новую общую сумму';
+  $('kHint').textContent=hint;
+  $('kSave').textContent=add?'Пополнить':'Сохранить';
+  $('kSave').disabled=add?!(v>0):!has;
+}
+$('kSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(b){kMode=b.dataset.m;kStr='';paintWallet()}};
+$('kCancel').onclick=closeWallet;
+$('walletOv').onclick=e=>{if(e.target===$('walletOv'))closeWallet()};
+$('kSave').onclick=()=>{
+  const w=wallets.find(x=>x.id===kId);if(!w)return;
+  const v=num(kStr)||0;
+  if(kMode==='add'){if(!(v>0))return;w.balance=r2(w.balance+v)}
+  else{if(kStr==='')return;w.balance=r2(v)}
+  save('traty_wallets',wallets);closeWallet();render();
+};
+$('kDel').onclick=async()=>{
+  const w=wallets.find(x=>x.id===kId);if(!w)return;
+  if(!await dlg({title:`Удалить «${w.name}»?`,text:'Траты останутся в истории.',ok:'Удалить',danger:true}))return;
+  wallets=wallets.filter(x=>x.id!==w.id);save('traty_wallets',wallets);
+  if(selW===w.id)selW=wallets.length?wallets[0].id:'';
+  closeWallet();render();
+};
+
 /* Навигация */
 $('fab').onclick=()=>openSheet();
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.v));
@@ -634,7 +680,7 @@ $('addCatBtn').onclick=newCat;
 document.querySelectorAll('.mprev').forEach(b=>b.onclick=()=>shiftMonth(-1));
 document.querySelectorAll('.mnext').forEach(b=>b.onclick=()=>shiftMonth(1));
 $('search').oninput=e=>{q=e.target.value;renderHistory()};
-buildKeys();
+buildKeys($('keys'),press);buildKeys($('kKeys'),kPress);
 
 /* Колесо трат: открывается по нажатию на «Потрачено за месяц» */
 const WR=86,WC=2*Math.PI*WR,REST='__rest__';
@@ -696,7 +742,9 @@ $('wsvg').onkeydown=e=>{const s=e.target.closest('.seg');if(s&&(e.key==='Enter'|
 $('wLegend').onclick=e=>{const b=e.target.closest('[data-c]');if(b)wheelSelect(b.dataset.c)};
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||$('dlg').classList.contains('open'))return;
-  if($('wheelOv').classList.contains('open'))closeWheel();else if($('sheetOv').classList.contains('open'))closeSheet();
+  if($('wheelOv').classList.contains('open'))closeWheel();
+  else if($('walletOv').classList.contains('open'))closeWallet();
+  else if($('sheetOv').classList.contains('open'))closeSheet();
 });
 
 /* Резервная копия */
