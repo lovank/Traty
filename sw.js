@@ -1,4 +1,4 @@
-const C = 'traty-v2';
+const C = 'traty-v3';
 const FILES = ['./', 'index.html', 'manifest.json'];
 
 self.addEventListener('install', e => {
@@ -13,6 +13,11 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
+// Есть интернет — берём свежую версию и обновляем копию. Нет интернета — открываем сохранённую.
 self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  e.respondWith(
+    fetch(e.request)
+      .then(r => { const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); return r; })
+      .catch(() => caches.match(e.request))
+  );
 });
