@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Куда ушло</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,25 +11,27 @@
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script>try{var _p=JSON.parse(localStorage.getItem('traty_prefs')||'{}'),_c=document.documentElement.classList;if(_p.pin)_c.add('locked');if(_p.priv)_c.add('priv')}catch(e){}</script>
 <style>
 /* Куда ушло: iOS, спокойно и крупно. Один акцент: цвет главной категории месяца подсвечивает верх экрана. */
 :root{
   --bg:#f2f2f7;--card:#fff;--fill:rgba(118,118,128,.12);--text:#000;--muted:rgba(60,60,67,.6);
-  --sep:rgba(60,60,67,.16);--accent:#007aff;--red:#ff3b30;--green:#248a3d;--shade:rgba(0,0,0,.3);
+  --sep:rgba(60,60,67,.16);--accent:#007aff;--accent-rgb:0,122,255;--red:#ff3b30;--green:#248a3d;--shade:rgba(0,0,0,.3);
   --glass:rgba(255,255,255,.76);--glass-line:rgba(255,255,255,.75);--lift:0 10px 30px rgba(0,0,0,.12);--glow:#007aff;--glow-a:.16;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
   --round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000;--card:#1c1c1e;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);
-  --sep:rgba(84,84,88,.55);--accent:#0a84ff;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);
+  --sep:rgba(84,84,88,.55);--accent:#0a84ff;--accent-rgb:10,132,255;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);
   --glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#000;--card:#1c1c1e;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);
-  --sep:rgba(84,84,88,.55);--accent:#0a84ff;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);
+  --sep:rgba(84,84,88,.55);--accent:#0a84ff;--accent-rgb:10,132,255;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);
   --glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation} /* без приближения по двойному тапу */
 html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.3 var(--sans);letter-spacing:-.01em;
   padding-block:env(safe-area-inset-top,0px) calc(env(safe-area-inset-bottom,0px) + 112px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -56,9 +58,9 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 /* Нижняя панель: стеклянная капсула и круглая кнопка «+» */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none;
   padding:0 max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.tabs{pointer-events:auto;display:flex;gap:2px;flex:1;max-width:320px;padding:5px;border-radius:999px;background:var(--glass);
+.tabs{pointer-events:auto;display:flex;gap:2px;flex:1;max-width:340px;padding:5px;border-radius:999px;background:var(--glass);
   -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:.5px solid var(--glass-line);box-shadow:var(--lift)}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;border-radius:999px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:999px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
 .tab svg{width:24px;height:24px}
 .tab[aria-selected=true]{color:var(--accent);background:var(--fill)}
 .fab{pointer-events:auto;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;
@@ -113,7 +115,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .wallets{display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
 .wallets::-webkit-scrollbar{display:none}
 .wallets.one{grid-auto-columns:100%}
-.wcard{height:112px;border-radius:24px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;
+.wcard{min-height:112px;border-radius:24px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;
   color:#fff;text-align:left;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .wcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.26),transparent 55%)}
 .wcard .wn{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -128,12 +130,17 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:0 12px;height:38px;margin-bottom:14px}
 .search svg{width:16px;height:16px;color:var(--muted);flex:none}
 .search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--text);font:17px var(--sans);outline:none}
-.hsum{font-size:15px;color:var(--muted);padding:0 4px 12px}
+.hsum{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--muted);padding:0 4px 12px}
+.pos{color:var(--green)}
+.cell .v.pos{font-weight:700}
+.chev{width:14px;height:14px;flex:none;color:var(--muted);opacity:.55}
 .note-p{font-size:13px;color:var(--muted);padding:10px 16px 0;line-height:1.35}
 
 
 /* Шторки */
-.ov{position:fixed;inset:0;background:var(--shade);z-index:20;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--shade);opacity:var(--dim,1);transition:opacity .3s} /* затемнение: гаснет, пока тянешь шторку вниз */
+.ov.drag::before{transition:none}
 .ov.open{opacity:1;pointer-events:auto}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:30px 30px 0 0;max-height:94%;overflow:auto;overscroll-behavior:contain;
   padding:8px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
@@ -163,9 +170,26 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .gcat.on{background:var(--card)}
 .gcat.on .ic{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
 .gcat.plus .ic{background:var(--fill);color:var(--accent)}
-.seg{display:flex;background:var(--fill);border-radius:12px;padding:2px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
-.seg button{flex:1 0 auto;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;white-space:nowrap}
-.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* Кошелёк в шторке траты: выбранный заливается своим цветом и получает галочку */
+.wpick{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 6px;padding:9px 16px 12px;scrollbar-width:none}
+.wpick::-webkit-scrollbar{display:none}
+.wt{flex:1 0 108px;max-width:190px;height:68px;border-radius:18px;padding:11px 12px;position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);scroll-snap-align:start;transition:transform .15s,box-shadow .2s}
+.wt:active{transform:scale(.97)}
+.wtn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.wtb{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtb.txt{font:500 13px var(--sans);color:var(--muted)}
+.wt.on{color:#fff;box-shadow:0 8px 18px -6px var(--wc),inset 0 1px 0 rgba(255,255,255,.3)}
+.wt.on .wtn,.wt.on .wtb.txt{color:rgba(255,255,255,.86)}
+.wck{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--wc);display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.wck svg{width:13px;height:13px}
+/* Переключатель «Пополнить / Изменить сумму»: активный режим залит акцентным цветом */
+.modes{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:14px;padding:3px;margin-bottom:12px}
+.modes::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:11px;background:var(--accent);
+  box-shadow:0 3px 10px -2px var(--accent);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.modes[data-m=set]::before{transform:translateX(100%)}
+.modes button{position:relative;height:40px;border-radius:11px;font-size:15px;font-weight:600;color:var(--muted);transition:color .2s}
+.modes button.on{color:#fff}
 .field{background:var(--card);border-radius:14px;padding:0 16px;margin-bottom:12px}
 .field input{width:100%;height:46px;border:0;background:none;color:var(--text);font:17px var(--sans)}
 .field input:focus-visible{outline:none}
@@ -177,9 +201,27 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .primary:disabled{opacity:.35}
 .primary:active:not(:disabled){opacity:.8}
 .destroy{width:100%;height:48px;color:var(--red);font-weight:500;margin-top:6px}
+.field .kinfo{height:46px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);text-align:center}
+
+/* Новая категория / правка: значок и цвет */
+.sheet.col{display:flex;flex-direction:column;overflow:hidden;height:min(94%,780px)}
+.cbody{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 16px 10px}
+.cfoot{flex:none;padding-top:8px}
+.cprev{position:sticky;top:0;z-index:2;display:grid;place-items:center;background:var(--bg);padding:4px 0 14px}
+.cprev .ic{width:76px;height:76px;border-radius:24px;font-size:34px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.cprev .ic svg{width:40px;height:40px}
+.chint{min-height:18px;margin:-6px 4px 8px;font-size:13px;color:var(--red)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 0;justify-items:center;margin-bottom:16px}
+.sw{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.sw i{display:block;width:30px;height:30px;border-radius:50%;transition:box-shadow .15s}
+.sw.on i{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--c)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-bottom:6px}
+.ib{aspect-ratio:1;border-radius:15px;background:var(--card);display:grid;place-items:center;font:600 20px var(--sans);transition:background .15s,color .15s}
+.ib svg{width:25px;height:25px}
+.ib.on{background:var(--c);color:#fff;box-shadow:0 6px 14px -6px var(--c)}
 
 /* Алерт в стиле iOS */
-.alert-ov{align-items:center;padding:16px}
+.alert-ov{align-items:center;padding:16px;z-index:60}
 .alert{width:270px;max-width:100%;background:var(--card);border-radius:16px;overflow:hidden;text-align:center;transform:scale(1.08);transition:transform .2s}
 .ov.open .alert{transform:none}
 .alert .ab{padding:19px 16px 16px}
@@ -187,7 +229,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .alert .ax{font-size:13px;margin-top:4px}
 .alert .af{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .alert .af label{font-size:12px;color:var(--muted);text-align:left;margin-bottom:-4px}
-.alert .af input{width:100%;height:34px;border:.5px solid var(--sep);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;font:15px var(--sans)}
+.alert .af input{width:100%;height:36px;border:.5px solid var(--sep);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;font:16px var(--sans)}
 .abtns{display:flex;flex-wrap:wrap;border-top:.5px solid var(--sep)}
 .abtns button{flex:1 1 50%;height:44px;color:var(--accent)}
 .abtns button+button{border-left:.5px solid var(--sep)}
@@ -215,7 +257,181 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .wv small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:3px}
 .wp{font-size:13px;color:var(--muted)}
 .gap14{margin-top:14px}
-@media (prefers-reduced-motion:reduce){.ov,.sheet,.alert,.hero,.fab,.view.on{transition:none;animation:none}.wheel .seg{animation:none}}
+/* Уведомление снизу: «Добавлено · Отменить» */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:15;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:16px;max-width:min(calc(100vw - 32px),420px);padding:12px 18px;border-radius:18px;font-size:15px;
+  background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:.5px solid var(--glass-line);box-shadow:var(--lift);
+  transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{flex:none;color:var(--accent);font-weight:600}
+/* Полоска прогресса: цель кошелька, бюджет, лимиты */
+.bar{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .5s cubic-bezier(.32,.72,0,1)}
+.bar.warn b{background:#ff9500}
+.bar.bad b{background:var(--red)}
+.wfoot{display:flex;flex-direction:column;gap:5px;min-width:0;position:relative;z-index:1}
+.wn{position:relative;z-index:1}
+.wg{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.2;color:rgba(255,255,255,.9);font-weight:500}
+.wg .bar{height:5px;background:rgba(255,255,255,.3)}
+.wg .bar b{background:#fff}
+.wg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Две карточки под итогом: бюджет и баланс месяца */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-14px 0 28px}
+.duo.one{grid-template-columns:1fr}
+.mcard{display:block;background:var(--card);border-radius:22px;padding:14px 16px 15px;min-width:0;text-align:left}
+button.mcard:active{opacity:.85}
+.mcard .ml{font-size:13px;color:var(--muted);font-weight:500}
+.mcard .mv{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .ms{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .bar{margin:8px 0 7px}
+.mv.pos{color:var(--green)}
+.neg{color:var(--red)}
+.mv.neg{color:var(--red)}
+/* Переключатель на три режима */
+.modes.m3{grid-template-columns:1fr .85fr 1.3fr} /* «Изменить сумму» длиннее остальных, ему больше места */
+.modes.m3::before{left:3px;width:calc((100% - 6px)*.3175);transition:left .3s cubic-bezier(.32,.72,0,1),width .3s cubic-bezier(.32,.72,0,1)}
+.modes.m3[data-m=tr]::before{transform:none;left:calc(3px + (100% - 6px)*.3175);width:calc((100% - 6px)*.2698)}
+.modes.m3[data-m=set]::before{transform:none;left:calc(3px + (100% - 6px)*.5873);width:calc((100% - 6px)*.4127)}
+.modes.m3 button{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+#kGoal{font-weight:400}
+.field.row{display:flex;align-items:center;gap:10px;padding-right:14px}
+.field.row>input{flex:1;min-width:0}
+.tgl{display:flex;align-items:center;gap:8px;flex:none;font-size:15px;color:var(--muted)}
+/* Переключатель как в iOS */
+.tg{position:relative;width:51px;height:31px;flex:none;display:inline-block}
+.field .tg input,.tg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.tg i{position:absolute;inset:0;border-radius:999px;background:rgba(120,120,128,.32);transition:background .25s}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.tg input:checked+i{background:#34c759}
+.tg input:checked+i::after{transform:translateX(20px)}
+.tg input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.cell .v.mut{font-weight:400;color:var(--muted)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* День месяца для регулярного платежа */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:5px 5px 5px 16px;margin-bottom:6px}
+.stb{display:flex;background:var(--fill);border-radius:10px;overflow:hidden;flex:none}
+.stb button{width:48px;height:36px;font:400 26px/1 var(--sans);color:var(--accent);display:grid;place-items:center}
+.stb button+button{border-left:.5px solid var(--sep)}
+.stb button:active{background:var(--fill)}
+.rh{margin:0 4px 12px;text-align:left}
+/* Частые траты и подсказки комментария */
+#freqSec{margin:0 0 24px}
+.fchips,.sugg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x proximity;scroll-padding:0 16px}
+.fchips::-webkit-scrollbar,.sugg::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 15px 0 7px;border-radius:999px;background:var(--card);scroll-snap-align:start;white-space:nowrap;transition:transform .15s}
+.fchip:active{transform:scale(.96)}
+.fchip .ic{width:32px;height:32px;border-radius:50%}
+.fchip .ic svg{width:17px;height:17px}
+.fchip .fn{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.fchip .fa{font-weight:600}
+.sugg{margin-bottom:6px}
+.sg{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--card);font-size:15px;white-space:nowrap;scroll-snap-align:start}
+.sg:active{background:var(--fill)}
+/* Фильтры истории */
+.fbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -16px 12px;padding:2px 16px}
+.fbar::-webkit-scrollbar{display:none}
+.fp{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:15px;white-space:nowrap;max-width:230px}
+.fp span{overflow:hidden;text-overflow:ellipsis}
+.fp svg{width:11px;height:11px;flex:none;opacity:.55}
+.fp.on{background:var(--accent);color:#fff;font-weight:600}
+.fp.on svg{opacity:.85}
+.fp.x{background:none;color:var(--accent);padding:0 6px}
+.chk{width:20px;height:20px;flex:none;color:var(--accent)}
+/* Свайпы по строкам: влево — удалить, вправо — повторить */
+.swr{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.swr .cell{position:relative;background:var(--card);will-change:transform}
+.swr .cell:active,.swr .cell.on{background:linear-gradient(var(--fill),var(--fill)) var(--card)}
+.swr+.swr .cell .body{border-top:.5px solid var(--sep)}
+.swa{position:absolute;inset:0;display:none;align-items:center;gap:8px;padding:0 22px;color:#fff;font-weight:600;font-size:15px}
+.swa svg{width:22px;height:22px;transition:transform .2s}
+.swa.rep{background:var(--accent);justify-content:flex-start}
+.swa.del{background:var(--red);justify-content:flex-end}
+.swr.r .swa.rep,.swr.l .swa.del{display:flex}
+.swr.go .swa svg{transform:scale(1.25)}
+/* Анализ: подсказки, лимиты, график по месяцам, календарь */
+.card{background:var(--card);border-radius:22px;padding:16px}
+.cell.wrap .t>div:first-child,.cell.wrap .m{white-space:normal}
+.cell.wrap .body{padding:12px 0}
+.lb{flex-direction:column;align-items:stretch!important;justify-content:center;gap:7px}
+.lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lt .ln{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt .lv{flex:none;font-size:15px;color:var(--muted);white-space:nowrap}
+.mchart{padding:6px 12px 12px}
+.mcap{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 4px 12px}
+.mcap b{font-size:17px}
+.mcap .md{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mcap .md.up{color:var(--red)}
+.mcap .md.down{color:var(--green)}
+.mcap .md svg{width:11px;height:11px}
+.mbars{display:flex;align-items:flex-end;gap:5px;height:146px;padding-top:20px;border-bottom:.5px solid var(--sep)}
+.mcol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.mb{display:block;width:100%;max-width:24px;min-height:2px;border-radius:5px 5px 0 0;background:rgba(var(--accent-rgb),.42);transition:background .2s}
+.mcol.on .mb{background:var(--accent)}
+.mcol:active .mb{background:rgba(var(--accent-rgb),.7)}
+.mbv{font-size:10px;font-weight:600;white-space:nowrap;margin-bottom:3px;color:var(--text)}
+.mlabs{display:flex;gap:5px;padding-top:7px}
+.mlabs span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted)}
+.mlabs .on{color:var(--accent);font-weight:700}
+.cal{padding:14px 12px 12px}
+.cwd,.cgr{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cwd span{text-align:center;font-size:11px;font-weight:500;color:var(--muted);padding-bottom:4px}
+.cd{aspect-ratio:1;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:500;background:rgba(120,120,128,.1);color:var(--text);transition:transform .12s}
+.cd:active:not(:disabled){transform:scale(.93)}
+.cd.e{visibility:hidden}
+.cd.z{background:rgba(120,120,128,.1)}
+.cd.f{background:none;color:var(--muted);opacity:.45}
+.cd.t{box-shadow:inset 0 0 0 1.5px var(--text)}
+.cd.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text)}
+.cleg{display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:11px 4px 0;font-size:11px;color:var(--muted)}
+.cleg i{width:16px;height:10px;border-radius:3px;background:rgba(var(--accent-rgb),var(--a))}
+.cleg span:first-child{margin-right:2px}
+.cleg span:last-child{margin-left:2px}
+.dh{padding-top:18px;color:var(--text);font-weight:600;font-size:15px}
+/* Баннер про резервную копию */
+.banner{background:var(--card);border-radius:22px;padding:15px 16px 14px;margin:-14px 0 24px}
+.banner b{font-size:17px}
+.banner .bs{font-size:14px;color:var(--muted);margin-top:2px}
+.bb{display:flex;gap:8px;margin-top:12px}
+.bpri{flex:1;height:40px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600}
+.bsec{height:40px;padding:0 18px;border-radius:12px;background:var(--fill);color:var(--accent);font-weight:500}
+.bpri:active,.bsec:active{opacity:.75}
+/* «Скрыть суммы» */
+.top{position:relative}
+.eye{position:absolute;right:4px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--fill);color:var(--accent);display:grid;place-items:center;transition:background .2s,color .2s}
+.eye svg{width:22px;height:22px}
+.eye.on{background:var(--accent);color:#fff}
+html.priv :is(.num:not(.amt),.ms,.pv){filter:blur(8px);filter:blur(max(.35em,5px));-webkit-user-select:none;user-select:none}
+/* Экран с кодом */
+.lock{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;background:var(--bg);
+  padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px))}
+.lock.on,html.locked .lock{display:flex}
+html.locked .wrap,html.locked .dock{visibility:hidden}
+.lock{overflow-y:auto;overscroll-behavior:contain}
+.lock.out{opacity:0;transition:opacity .2s}
+.lk-in{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;margin:auto 0}
+.lk-logo{width:60px;height:60px;margin-bottom:16px}
+.lk-t{font-size:21px;font-weight:600;margin-bottom:6px}
+.lk-s{min-height:20px;font-size:14px;color:var(--muted);margin-bottom:20px;text-align:center}
+.lk-s.err{color:var(--red)}
+.lk-dots{display:flex;gap:18px;margin-bottom:34px}
+.lk-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--text);transition:background .12s}
+.lk-dots i.f{background:var(--text)}
+.lk-dots.shake{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lk-keys{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;justify-content:center}
+.lk-k{width:76px;height:76px;border-radius:50%;background:var(--fill);color:var(--text);font:400 32px var(--round);display:grid;place-items:center;transition:background .1s}
+.lk-k:active{background:rgba(120,120,128,.36)}
+.lk-k.ghost{background:none;pointer-events:none}
+.lk-k svg{width:30px;height:30px}
+.lk-k:disabled{opacity:.3;pointer-events:none}
+.lk-foot{display:flex;gap:28px;margin-top:24px;min-height:26px}
+.lk-foot button{color:var(--accent);font-size:16px}
+@media (max-height:700px){.lk-logo{display:none}.lk-keys{grid-template-columns:repeat(3,66px);gap:10px 20px}.lk-k{width:66px;height:66px;font-size:28px}.lk-dots{margin-bottom:24px}}
+@media (max-height:520px){.lock{padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}.lk-t{font-size:17px;margin-bottom:2px}.lk-s{margin-bottom:8px;min-height:18px}.lk-dots{margin-bottom:12px}
+  .lk-keys{grid-template-columns:repeat(3,50px);gap:8px 18px}.lk-k{width:50px;height:50px;font-size:22px}.lk-k svg{width:22px;height:22px}.lk-foot{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.ov,.ov::before,.sheet,.alert,.hero,.fab,.view.on,.modes::before,.wt,.sw i,.toast,.tg i,.tg i::after,.bar b,.lk-dots,.lock.out{transition:none;animation:none}.wheel .seg{animation:none}}
 </style>
 </head>
 <body>
@@ -223,6 +439,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 
 <main class="view on" id="v-home">
   <div class="top">
+    <button class="eye" aria-label="Скрыть суммы" aria-pressed="false"></button>
     <h1>Куда ушло</h1>
     <div class="mbar"><button class="mprev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mname"></span><button class="mnext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
@@ -235,6 +452,13 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
     </div>
     <svg class="mini" id="mini" viewBox="0 0 100 100" aria-hidden="true"></svg>
   </div>
+  <div class="duo" id="duo" hidden><button class="mcard" id="budCard" hidden></button><div class="mcard" id="balCard" hidden></div></div>
+  <div class="banner" id="bkBanner" hidden>
+    <b>Сделай копию данных</b>
+    <div class="bs" id="bkSub"></div>
+    <div class="bb"><button class="bpri" id="bkSave">Сохранить</button><button class="bsec" id="bkLater">Позже</button></div>
+  </div>
+  <div id="freqSec" hidden><div class="slabel">В одно касание</div><div class="fchips" id="fchips"></div></div>
   <section class="sec">
     <div class="sh"><h2>Кошельки</h2><button id="addWallet">Добавить</button></div>
     <div class="wallets" id="wallets"></div>
@@ -248,29 +472,59 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 
 <main class="view" id="v-history">
   <div class="top">
+    <button class="eye" aria-label="Скрыть суммы" aria-pressed="false"></button>
     <h1>История</h1>
     <div class="mbar"><button class="mprev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mname"></span><button class="mnext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search" type="search" placeholder="Категория или комментарий" autocomplete="off"></label>
+  <div class="fbar" id="fbar"></div>
   <div class="hsum" id="hsum"></div>
   <div id="list"></div>
+</main>
+
+<main class="view" id="v-stats">
+  <div class="top">
+    <button class="eye" aria-label="Скрыть суммы" aria-pressed="false"></button>
+    <h1>Анализ</h1>
+    <div class="mbar"><button class="mprev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mname"></span><button class="mnext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div id="stats"></div>
 </main>
 
 <main class="view" id="v-more">
   <div class="top"><h1>Ещё</h1></div>
   <section class="sec">
+    <div class="sh"><h2>Бюджет</h2></div>
+    <div class="group"><button class="cell" id="budBtn"><div class="body"><div class="t">Бюджет на месяц</div><div class="v mut" id="budVal"></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></button></div>
+    <div class="note-p">На обзоре будет видно, сколько осталось и сколько можно тратить в день. Лимит для отдельной категории задаётся в её настройках ниже.</div>
+  </section>
+  <section class="sec">
+    <div class="sh"><h2>Регулярные платежи</h2><button id="addRec">Добавить</button></div>
+    <div class="group" id="recList"></div>
+    <div class="note-p">Аренда, подписки, связь: платёж сам добавится в нужный день, когда ты откроешь приложение.</div>
+  </section>
+  <section class="sec">
     <div class="sh"><h2>Категории</h2><button id="addCatBtn">Добавить</button></div>
     <div class="group" id="catList"></div>
-    <div class="note-p">Нажми на категорию, чтобы удалить её. Сами траты останутся.</div>
+    <div class="note-p">Нажми на категорию, чтобы поменять название, значок или цвет. Если удалить категорию, траты останутся.</div>
   </section>
   <section class="sec">
     <div class="sh"><h2>Резервная копия</h2></div>
     <div class="group">
       <button class="cell link" id="exportBtn"><div class="body"><div class="t">Сохранить копию в файл</div></div></button>
       <button class="cell link" id="importBtn"><div class="body"><div class="t">Восстановить из файла</div></div></button>
+      <button class="cell link" id="csvBtn"><div class="body"><div class="t">Выгрузить таблицу (CSV)</div></div></button>
     </div>
-    <div class="note-p">Траты хранятся только на этом телефоне и работают без интернета. Если удалить данные Safari, они пропадут, поэтому иногда сохраняй копию.</div>
+    <div class="note-p" id="bkNote"></div>
     <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </section>
+  <section class="sec">
+    <div class="sh"><h2>Защита</h2></div>
+    <div class="group">
+      <button class="cell" id="pinBtn"><div class="body"><div class="t">Код при входе</div><div class="v mut" id="pinVal"></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></button>
+      <div class="cell"><div class="body"><div class="t">Скрывать суммы</div><label class="tg"><input type="checkbox" id="privTg" aria-label="Скрывать суммы"><i></i></label></div></div>
+    </div>
+    <div class="note-p">Код закрывает вход в приложение от посторонних глаз. Данные на телефоне при этом не шифруются. Если забыть код, войти можно только стерев все данные, поэтому держи свежую копию. Суммы можно скрыть и на экране: кнопка с глазом вверху.</div>
   </section>
 </main>
 
@@ -280,10 +534,13 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></svg><span>Обзор</span></button>
     <button class="tab" role="tab" data-v="history" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>История</span></button>
+    <button class="tab" role="tab" data-v="stats" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-7M12 20V5M18 20v-10"/></svg><span>Анализ</span></button>
     <button class="tab" role="tab" data-v="more" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Ещё</span></button>
   </div>
   <button class="fab" id="fab" aria-label="Новая трата"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastB" hidden></button></div>
 
 <div class="ov" id="sheetOv">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
@@ -292,8 +549,10 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
     <div class="amtbox"><div class="amt zero num" id="amtDisp" aria-live="polite">0<small>₽</small></div><div class="hint" id="amtHint"></div></div>
     <div class="slabel">Категория</div>
     <div class="cats" id="chips"></div>
-    <div id="wBlock"><div class="slabel">Кошелёк</div><div class="seg" id="wchips"></div></div>
-    <div class="field"><input id="note" type="text" placeholder="Комментарий" aria-label="Комментарий"></div>
+    <div id="wBlock"><div class="slabel">Списать с кошелька</div><div class="wpick" id="wchips" role="radiogroup" aria-label="Кошелёк"></div></div>
+    <div id="recBlock" hidden><div class="stepper"><div class="stl">Каждый месяц, <b id="recDayT"></b></div><div class="stb"><button id="recMinus" aria-label="Раньше на день">−</button><button id="recPlus" aria-label="Позже на день">+</button></div></div><div class="hint rh" id="recHint"></div></div>
+    <div class="sugg" id="sugg" hidden></div>
+    <div class="field"><input id="note" type="text" placeholder="Комментарий" aria-label="Комментарий" autocomplete="off"></div>
     <div class="keys" id="keys"></div>
     <button class="primary" id="addBtn" disabled>Добавить трату</button>
     <button class="destroy" id="delBtn" hidden>Удалить трату</button>
@@ -303,12 +562,37 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 <div class="ov" id="walletOv">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kTitle">
     <div class="grab"></div>
-    <div class="snav"><button id="kCancel">Отменить</button><b id="kTitle"></b><span class="sp"></span></div>
+    <div class="snav"><button id="kCancel">Отменить</button><b id="kTitle"></b><button id="kGoal">Цель</button></div>
     <div class="amtbox"><div class="hint" id="kNow"></div><div class="amt zero num" id="kDisp" aria-live="polite">0<small>₽</small></div><div class="hint" id="kHint"></div></div>
-    <div class="seg" id="kSeg"><button data-m="add" class="on">Пополнить</button><button data-m="set">Изменить сумму</button></div>
+    <div class="modes m3" id="kSeg" data-m="add" role="radiogroup" aria-label="Что сделать с суммой"><button data-m="add" class="on" role="radio" aria-checked="true">Пополнить</button><button data-m="tr" role="radio" aria-checked="false">Перевод</button><button data-m="set" role="radio" aria-checked="false">Изменить сумму</button></div>
+    <div id="kToBox" hidden><div class="slabel">Перевести в кошелёк</div><div class="wpick" id="kTo" role="radiogroup" aria-label="Кошелёк, куда перевести"></div></div>
+    <div class="field row" id="kNoteBox"><input id="kNote" type="text" placeholder="Комментарий" aria-label="Комментарий к пополнению" autocomplete="off" enterkeyhint="done"><label class="tgl"><span>Доход</span><span class="tg"><input type="checkbox" id="kInc" aria-label="Учесть как доход"><i></i></span></label></div>
+    <div class="field" id="kInfoBox" hidden><div class="kinfo" id="kInfo" hidden>Исправляет остаток. В историю не записывается.</div></div>
     <div class="keys" id="kKeys"></div>
     <button class="primary" id="kSave" disabled>Пополнить</button>
     <button class="destroy" id="kDel">Удалить кошелёк</button>
+  </div>
+</div>
+
+<div class="ov" id="catOv">
+  <div class="sheet col" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="grab"></div>
+    <div class="snav"><button id="cCancel">Отменить</button><b id="cTitle">Новая категория</b><span class="sp"></span></div>
+    <div class="cbody" id="cBody">
+      <div class="cprev" id="cPrev"></div>
+      <div class="field"><input id="cName" type="text" maxlength="30" placeholder="Название" aria-label="Название категории" autocomplete="off" enterkeyhint="done"></div>
+      <div class="chint" id="cHint" role="status"></div>
+      <div class="slabel">Лимит в месяц</div>
+      <div class="field"><input id="cLimit" type="number" inputmode="decimal" min="0" placeholder="Без лимита" aria-label="Лимит трат на категорию в месяц" enterkeyhint="done"></div>
+      <div class="slabel">Цвет</div>
+      <div class="swatches" id="cColors" role="radiogroup" aria-label="Цвет"></div>
+      <div class="slabel">Значок</div>
+      <div class="igrid" id="cIcons" role="radiogroup" aria-label="Значок"></div>
+    </div>
+    <div class="cfoot">
+      <button class="primary" id="cSave" disabled>Добавить</button>
+      <button class="destroy" id="cDel" hidden>Удалить категорию</button>
+    </div>
   </div>
 </div>
 
@@ -322,6 +606,25 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
   </div>
 </div>
 
+<div class="ov" id="pickOv">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="grab"></div>
+    <div class="snav"><span class="sp"></span><b id="pTitle"></b><button id="pClose">Закрыть</button></div>
+    <div class="group" id="pList"></div>
+  </div>
+</div>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lkT">
+  <div class="lk-in">
+    <svg class="lk-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--fill)" stroke-width="14"/><circle cx="50" cy="50" r="36" fill="none" stroke="#34c759" stroke-width="14" stroke-dasharray="85 300" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="36" fill="none" stroke="#ff9500" stroke-width="14" stroke-dasharray="62 300" stroke-dashoffset="-88" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="36" fill="none" stroke="#007aff" stroke-width="14" stroke-dasharray="40 300" stroke-dashoffset="-153" transform="rotate(-90 50 50)"/></svg>
+    <div class="lk-t" id="lkT">Куда ушло</div>
+    <div class="lk-s" id="lkS" role="status"></div>
+    <div class="lk-dots" id="lkD" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="lk-keys" id="lkK"></div>
+    <div class="lk-foot"><button id="lkF" hidden>Забыл код?</button><button id="lkC" hidden>Отмена</button></div>
+  </div>
+</div>
+
 <div class="ov alert-ov" id="dlg">
   <div class="alert" role="alertdialog" aria-modal="true">
     <div class="ab"><div class="at" id="dTitle"></div><div class="ax" id="dText"></div><div class="af" id="dFields"></div></div>
@@ -331,38 +634,88 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 
 <script>
 const DEMO=false;
-const P=DEMO?'demo_':'';
+const P=DEMO?'demo2_':'';
 const DEF_CATS=['Продукты','Заправка','Кафе','Транспорт','Дом','Здоровье','Одежда','Развлечения','Другое'];
 const COLORS=['#34c759','#ff9500','#a8672a','#007aff','#5856d6','#ff3b30','#af52de','#ee4c9c','#30b0c7','#ffcc00','#8e8e93'];
-const ICON={ // простые значки в духе SF Symbols
-  'Продукты':'<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
-  'Заправка':'<path d="M5 20V5a1 1 0 011-1h7a1 1 0 011 1v15M4 20h11M5 10h9M14 8l3 2v7a1.5 1.5 0 003 0V9l-3-3"/>',
-  'Кафе':'<path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5V9zM16 10h1.5a2.5 2.5 0 010 5H16M8 3v3M12 3v3"/>',
-  'Транспорт':'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17l-1.5 3M16 17l1.5 3"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>',
-  'Дом':'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
-  'Здоровье':'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
-  'Одежда':'<path d="M9 4l-5 3 2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z"/>',
-  'Развлечения':'<path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4V7zM14 7v10"/>',
-  'Другое':'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
-};
-const WGRAD=['linear-gradient(135deg,#34c759,#248a3d)','linear-gradient(135deg,#0a84ff,#0040dd)','linear-gradient(135deg,#ff9f0a,#c93400)','linear-gradient(135deg,#bf5af2,#8944ab)','linear-gradient(135deg,#636366,#2c2c2e)','linear-gradient(135deg,#ff375f,#d30f45)'];
+const ICONS=[ // значки одного стиля: сетка 24, линия 2, скруглённые концы
+ ['tag','Метка','<path d="M3.5 12.2V4.5a1 1 0 011-1h7.7a1 1 0 01.7.3l8 8a1 1 0 010 1.4l-7.7 7.7a1 1 0 01-1.4 0l-8-8a1 1 0 01-.3-.7z"/><circle cx="8" cy="8" r="1.3"/>'],
+ ['cart','Корзина','<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>'],
+ ['utensils','Еда','<path d="M6 3v6a2.5 2.5 0 005 0V3M8.5 3v18M16.5 21V3c-2.3 1.3-3.5 4-3.5 7.2 0 1.7 1 2.8 3.5 2.8"/>'],
+ ['coffee','Кофе','<path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5V9zM16 10h1.5a2.5 2.5 0 010 5H16M8 3v3M12 3v3"/>'],
+ ['pizza','Фастфуд','<path d="M4 7.5c5-3.5 11-3.5 16 0L12 21z"/><circle cx="10.5" cy="10.8" r=".9"/><circle cx="14" cy="11.8" r=".9"/><circle cx="12" cy="15.8" r=".9"/>'],
+ ['wine','Бар','<path d="M7 3h10l-.5 6a4.5 4.5 0 01-9 0z"/><path d="M12 13.5V20M8.5 20h7"/>'],
+ ['cake','Праздник','<path d="M4 20h16M5.5 20v-7h13v7M5.5 16.5c2.2 1.5 4.2 1.5 6.5 0 2.3 1.5 4.3 1.5 6.5 0M12 13v-3.5"/><circle cx="12" cy="6.8" r=".9"/>'],
+ ['bag','Покупки','<path d="M5.5 8h13l1 12h-15zM9 8V6.5a3 3 0 016 0V8"/>'],
+ ['shirt','Одежда','<path d="M9 4l-5 3 2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z"/>'],
+ ['gift','Подарок','<path d="M3 8h18v4H3zM5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7M12 8v12M12 8C10.5 4.5 7 4.5 7 6.7 7 8 9 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.3C17 8 15 8 12 8z"/>'],
+ ['car','Авто','<path d="M5 17H4a1 1 0 01-1-1v-3.2a2 2 0 01.5-1.3L6 9l1.3-2.6A2 2 0 019.1 5.3h5.8a2 2 0 011.8 1.1L18 9l2.5 2.5a2 2 0 01.5 1.3V16a1 1 0 01-1 1h-1M9.7 17h4.6M6 9h12"/><circle cx="7.5" cy="17" r="2.2"/><circle cx="16.5" cy="17" r="2.2"/>'],
+ ['fuel','Заправка','<path d="M5 20V5a1 1 0 011-1h7a1 1 0 011 1v15M4 20h11M5 10h9M14 8l3 2v7a1.5 1.5 0 003 0V9l-3-3"/>'],
+ ['bus','Транспорт','<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17l-1.5 3M16 17l1.5 3"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'],
+ ['bike','Велосипед','<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5.5l2.5 7M10 9l1.5 7M15.5 9l-4 7M11.5 16H6M8.5 7h3M14.5 6.5h2.5"/>'],
+ ['plane','Самолёт','<path d="M12 3c.83 0 1.5.67 1.5 1.5V10L21 14.5v2l-7.5-2.2V18l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-3.7L3 16.5v-2L10.5 10V4.5C10.5 3.67 11.17 3 12 3z"/>'],
+ ['suitcase','Поездка','<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M9 8V6a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 6v2M4 13h16M10.5 13v1.5h3V13"/>'],
+ ['sun','Отпуск','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'],
+ ['home','Дом','<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>'],
+ ['key','Аренда','<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M15.5 7.5l2.5 2.5M13 10l2 2"/>'],
+ ['bolt','Электричество','<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'],
+ ['drop','Вода','<path d="M12 3.5s-6 6.3-6 10.5a6 6 0 0012 0c0-4.2-6-10.5-6-10.5z"/>'],
+ ['flame','Отопление','<path d="M12 3.2C12.6 6.2 9.8 7.6 8.4 10 7.2 12 6.5 13.2 6.5 15.2a5.5 5.5 0 0011 0C17.5 12.8 16.3 11.2 15.2 10c-.2 1.4-.8 2.2-1.7 2.6.3-3.4-.3-7-1.5-9.4z"/>'],
+ ['wifi','Интернет','<path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.7 16a5 5 0 016.6 0"/><circle cx="12" cy="19" r=".9"/>'],
+ ['phone','Телефон','<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/>'],
+ ['wrench','Ремонт','<g transform="rotate(45 12 12)"><path d="M9.6 3.06V6.6h4.8V3.06A4.2 4.2 0 0113.5 10.42V19a1.5 1.5 0 01-3 0V10.42A4.2 4.2 0 019.6 3.06z"/></g>'],
+ ['heart','Здоровье','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'],
+ ['cross','Врач','<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>'],
+ ['pill','Аптека','<g transform="rotate(-45 12 12)"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M12 8.5v7"/></g>'],
+ ['tooth','Зубы','<path d="M7.6 3.8C5 3.8 3.5 5.7 3.5 8.2c0 2.4 1.1 3.6 1.5 5.8.4 2.3.6 6.2 2.3 6.2 1.6 0 1.8-4 2.9-5.5.5-.7 3.1-.7 3.6 0 1.1 1.5 1.3 5.5 2.9 5.5 1.7 0 1.9-3.9 2.3-6.2.4-2.2 1.5-3.4 1.5-5.8 0-2.5-1.5-4.4-4.1-4.4-1.4 0-2.8.8-4.4.8S9 3.8 7.6 3.8z"/>'],
+ ['glasses','Очки','<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c1.3-1 2.7-1 4 0M3 14l1.5-6M21 14l-1.5-6"/>'],
+ ['dumbbell','Спорт','<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>'],
+ ['book','Книги','<path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13c3.5 0 6 .5 7.5 2 1.5-1.5 4-2 7.5-2v-13c-3.5 0-6 .5-7.5 2zM12 6.5v13"/>'],
+ ['cap','Учёба','<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.2M21.5 9.5V15"/>'],
+ ['laptop','Техника','<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/>'],
+ ['music','Музыка','<path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>'],
+ ['film','Кино','<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 5v14M16 5v14M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/>'],
+ ['gamepad','Игры','<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11.3" r=".9"/><circle cx="17.5" cy="13.3" r=".9"/>'],
+ ['ticket','Билеты','<path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4V7zM14 7v10"/>'],
+ ['camera','Фото','<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'],
+ ['palette','Хобби','<path d="M12 3.5a8.5 8.5 0 100 17c1.3 0 2-.8 2-1.8 0-1.6-1.4-1.7-1.4-3 0-1 .8-1.7 1.9-1.7H17a3.5 3.5 0 003.5-3.5C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r=".9"/><circle cx="10.2" cy="7.5" r=".9"/><circle cx="14.5" cy="7.5" r=".9"/>'],
+ ['paw','Питомцы','<path d="M12 12c-2.8 0-5 2.8-5 5 0 1.6 1.2 2.4 2.6 2.4.9 0 1.5-.4 2.4-.4s1.5.4 2.4.4c1.4 0 2.6-.8 2.6-2.4 0-2.2-2.2-5-5-5z"/><circle cx="5.5" cy="11" r="1.6"/><circle cx="9.2" cy="6.8" r="1.6"/><circle cx="14.8" cy="6.8" r="1.6"/><circle cx="18.5" cy="11" r="1.6"/>'],
+ ['family','Семья','<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.2 2.4-5.2 5.5-5.2s5.5 2 5.5 5.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.8 14.4c2.5-.1 4.7 1.4 4.7 4.2"/>'],
+ ['scissors','Красота','<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12.5 9.5M8 16L20.5 6.5"/>'],
+ ['sparkle','Уход','<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'],
+ ['leaf','Дача','<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8M5 19l-1.5 1.5"/>'],
+ ['receipt','Счета','<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6"/>'],
+ ['shield','Страховка','<path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'],
+ ['coins','Накопления','<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>'],
+ ['ruble','Деньги','<circle cx="12" cy="12" r="9"/><path d="M10 17V7h3.2a2.8 2.8 0 010 5.6H10M8.5 14.6h5.2"/>'],
+ ['star','Важное','<path d="M12 3.5l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.9l6-.9z"/>'],
+ ['dots','Другое','<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>']
+];
+const ICON_LIB=Object.fromEntries(ICONS.map(([id,,p])=>[id,p]));
+const DEF_ICON={'Продукты':'cart','Заправка':'fuel','Кафе':'coffee','Транспорт':'bus','Дом':'home','Здоровье':'heart','Одежда':'shirt','Развлечения':'ticket','Другое':'dots'};
+const WPAL=[['#34c759','#248a3d'],['#0a84ff','#0040dd'],['#ff9f0a','#c93400'],['#bf5af2','#8944ab'],['#636366','#2c2c2e'],['#ff375f','#d30f45']];
+const NOWAL=['#8e8e93','#48484a'];
 
 function load(k,d){try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}
 const $=id=>document.getElementById(id);
-const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+'\u00a0₽'; // неразрывный пробел: «₽» не переносится отдельно от суммы
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pvx=s=>esc(s).replace(/\d[\d\u00a0\u202f]*\u00a0₽/g,m=>'<span class="pv">'+m+'</span>'); // текст с суммами: каждая сумма в .pv, её можно скрыть
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const num=s=>parseFloat(String(s==null?'':s).replace(/\s/g,'').replace(',','.'));
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-function catColor(c){const i=DEF_CATS.indexOf(c);return COLORS[i>=0?i:hash(c)%COLORS.length]}
-function catIcon(c,big){
-  const p=ICON[c];
-  const inner=p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:esc(String(c).trim().charAt(0).toUpperCase());
-  return `<span class="ic" style="background:${catColor(c)}">${inner}</span>`;
-}
-const wGrad=w=>WGRAD[(wallets.indexOf(w)%WGRAD.length+WGRAD.length)%WGRAD.length];
+const isIn=i=>i.kind==='in'; // пополнение кошелька, а не трата
+const svgI=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const iconSvg=id=>Object.prototype.hasOwnProperty.call(ICON_LIB,id)?ICON_LIB[id]:'';
+const metaOf=c=>Object.prototype.hasOwnProperty.call(catmeta,c)?catmeta[c]:null;
+function catColor(c){const m=metaOf(c);if(m&&m.color)return m.color;const i=DEF_CATS.indexOf(c);return COLORS[i>=0?i:hash(c)%COLORS.length]}
+function catIconId(c){const m=metaOf(c);return m&&typeof m.icon==='string'?m.icon:(DEF_ICON[c]||'')}
+const tileHTML=(icon,color,name)=>`<span class="ic" style="background:${color}">${iconSvg(icon)?svgI(iconSvg(icon)):esc(String(name||'').trim().charAt(0).toUpperCase()||'?')}</span>`;
+const catIcon=c=>tileHTML(catIconId(c),catColor(c),c);
+const wPal=w=>WPAL[((wallets.indexOf(w)%WPAL.length)+WPAL.length)%WPAL.length];
+const wGrad=w=>{const [a,b]=wPal(w);return `linear-gradient(135deg,${a},${b})`};
 
+let curDlg=null; // открытый сейчас алерт: блокировка закрывает его, чтобы он не остался поверх экрана с кодом
 // Алерт в стиле iOS. Возвращает значения полей / true, 'extra' для доп. кнопки, или null при отмене.
 function dlg({title,text='',fields=[],ok='OK',danger=false,noCancel=false,extra=null}){
   return new Promise(res=>{
@@ -375,7 +728,8 @@ function dlg({title,text='',fields=[],ok='OK',danger=false,noCancel=false,extra=
       +(extra?`<button data-a="x" class="full d">${esc(extra)}</button>`:'');
     $('dlg').classList.add('open');
     const first=$('dF0');if(first)setTimeout(()=>{first.focus();first.select&&first.select()},50);
-    const done=v=>{$('dlg').classList.remove('open');document.removeEventListener('keydown',key);res(v)};
+    const done=v=>{curDlg=null;$('dlg').classList.remove('open');document.removeEventListener('keydown',key);res(v)};
+    curDlg=done;
     const key=e=>{if(e.key==='Enter'){e.preventDefault();okFn()}if(e.key==='Escape'&&!noCancel)done(null)};
     const okFn=()=>done(fields.length?fields.map((_,i)=>$('dF'+i).value):true);
     document.addEventListener('keydown',key);
@@ -386,33 +740,103 @@ const info=t=>dlg({title:t,ok:'Понятно',noCancel:true});
 
 let items=load('traty_items',null);
 let cats=load('traty_cats',DEF_CATS);
+let catmeta=load('traty_catmeta',{}); // свой значок и цвет категории: {название:{icon,color}}
+if(!catmeta||typeof catmeta!=='object'||Array.isArray(catmeta))catmeta={};
 let wallets=load('traty_wallets',null);
-if(DEMO&&items===null){
+if(DEMO&&items===null){ // демо: этот месяц и ещё 11 месяцев истории, чтобы работали график, подсказки и календарь
   const n=new Date(),Y=n.getFullYear(),M=n.getMonth(),D=n.getDate();
   const d=x=>new Date(Y,M,Math.max(1,Math.min(D,x)),12).getTime();
-  wallets=[{id:'w1',name:'Наличные',balance:4200},{id:'w2',name:'Карта',balance:23650}];
+  wallets=[{id:'w1',name:'Наличные',balance:4200},{id:'w2',name:'Карта',balance:23650},{id:'w3',name:'Отпуск',balance:42000,goal:90000}];
+  catmeta={'Продукты':{icon:'cart',color:COLORS[0],limit:12000},'Кафе':{icon:'coffee',color:COLORS[2],limit:5000}};
   items=[
     {id:'e1',amount:500,cat:'Продукты',note:'Пятёрочка',date:d(D),wallet:'w1'},
     {id:'e2',amount:3000,cat:'Заправка',note:'АИ-95',date:d(D-1),wallet:'w2'},
     {id:'e3',amount:420,cat:'Кафе',note:'Кофе с собой',date:d(D-1),wallet:'w1'},
-    {id:'e4',amount:1850,cat:'Продукты',note:'',date:d(D-4),wallet:'w2'},
+    {id:'e4',amount:1850,cat:'Продукты',note:'ВкусВилл',date:d(D-4),wallet:'w2'},
     {id:'e5',amount:900,cat:'Развлечения',note:'Кино',date:d(D-6),wallet:'w2'},
-    {id:'e6',amount:260,cat:'Транспорт',note:'Метро',date:d(D-7),wallet:'w1'}
+    {id:'e6',amount:50,cat:'Транспорт',note:'Метро',date:d(D-7),wallet:'w1'},
+    {id:'e7',amount:50,cat:'Транспорт',note:'Метро',date:d(D-3),wallet:'w1'},
+    {id:'e8',amount:420,cat:'Кафе',note:'Кофе с собой',date:d(D-8),wallet:'w1'},
+    {id:'e9',amount:780,cat:'Кафе',note:'Обед',date:d(D-5),wallet:'w2'},
+    {id:'e10',amount:2400,cat:'Продукты',note:'Перекрёсток',date:d(D-10),wallet:'w2'},
+    {id:'e11',amount:420,cat:'Кафе',note:'Кофе с собой',date:d(D-11),wallet:'w1'},
+    {id:'e12',amount:1200,cat:'Здоровье',note:'Аптека',date:d(D-13),wallet:'w2'},
+    {id:'e13',amount:50,cat:'Транспорт',note:'Метро',date:d(D-9),wallet:'w1'},
+    {id:'in1',kind:'in',inc:true,amount:60000,cat:'Пополнение',note:'Зарплата',date:d(1),wallet:'w2'},
+    {id:'tr1',kind:'tr',amount:5000,cat:'Перевод',note:'',date:d(D-2),from:'w2',to:'w1',fn:'Карта',tn:'Наличные'}
   ];
+  // прошлые месяцы: «случайные», но всегда одинаковые траты
+  let sd=7,seq=0;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const SH=[['Продукты',['Пятёрочка','Перекрёсток','ВкусВилл'],300,1800,9,12],['Кафе',['Кофе с собой','Обед','Пицца'],200,800,5,8],['Транспорт',['Метро','Такси'],50,600,10,15],
+    ['Заправка',['АИ-95'],2200,3200,2,3],['Развлечения',['Кино','Боулинг'],500,1500,1,3],['Здоровье',['Аптека'],300,1500,0,2],['Одежда',['Магазин'],1500,5000,0,1],['Дом',['Хозтовары'],300,1500,1,2]];
+  for(let k=0;k<=11;k++){
+    const dim=k?new Date(Y,M-k+1,0).getDate():Math.max(D-1,1),mk=x=>new Date(Y,M-k,x,12).getTime(),sc=k?1:Math.min(1,D/30)*.6;
+    SH.forEach(([cat,names,lo,hi,c0,c1])=>{
+      for(let j=Math.round((c0+Math.floor(rnd()*(c1-c0+1)))*sc);j>0;j--){
+        const nm=names[Math.floor(rnd()*names.length)],amt=nm==='Метро'?50:Math.round((lo+rnd()*(hi-lo))/10)*10;
+        items.push({id:'h'+(seq++),amount:amt,cat,note:nm,date:mk(1+Math.floor(rnd()*dim)),wallet:amt>=1500||rnd()<.5?'w2':'w1'});
+      }
+    });
+    if(k){
+      items.push({id:'hr'+k,amount:650,cat:'Дом',note:'Интернет',date:mk(1),wallet:'w2',rec:'r1'});
+      items.push({id:'hi'+k,kind:'in',inc:true,amount:60000,cat:'Пополнение',note:'Зарплата',date:mk(Math.min(5,dim)),wallet:'w2'});
+    }
+    if(k<4)items.push({id:'ho'+k,amount:780,cat:'Кафе',note:'Обед',date:mk(Math.min(8,dim)),wallet:'w2'}); // повторяется, значит появится в «Частых тратах»
+  }
 }
 items=items||[];wallets=wallets||[];
+let prefs=load('traty_prefs',{});if(!prefs||typeof prefs!=='object'||Array.isArray(prefs))prefs={}; // настройки: бюджет, код, копия
+const savePrefs=()=>save('traty_prefs',prefs);
+let recs=load('traty_rec',[]);if(!Array.isArray(recs))recs=[]; // регулярные платежи
+const saveRecs=()=>save('traty_rec',recs);
+if(DEMO&&!prefs.seeded){ // в демо сразу есть бюджет и один регулярный платёж (в этом месяце он добавится сам)
+  const pm=new Date(new Date().getFullYear(),new Date().getMonth()-1,1);
+  prefs.seeded=1;prefs.budget=40000;savePrefs();
+  recs=[{id:'r1',amount:650,cat:'Дом',note:'Интернет',wallet:'w2',day:1,last:pm.getFullYear()+'-'+pm.getMonth()}];saveRecs();
+}
+const r2=x=>Math.round(x*100)/100;
+const isTr=i=>i.kind==='tr';   // перевод между кошельками
+const isExp=i=>!i.kind;        // обычная трата
+const wById=id=>id?wallets.find(w=>w.id===id):undefined;
+const saveAll=()=>{save('traty_items',items);save('traty_wallets',wallets)};
+// Один способ менять деньги: s=+1 — запись появилась, s=−1 — убрана (баланс кошельков откатывается)
+function applyItem(it,s){
+  const a=it.amount;
+  if(isTr(it)){const f=wById(it.from),t=wById(it.to);if(f)f.balance=r2(f.balance-s*a);if(t)t.balance=r2(t.balance+s*a)}
+  else{const w=wById(it.wallet);if(w)w.balance=r2(w.balance+(isIn(it)?s*a:-s*a))}
+}
+function addItem(it){items.push(it);applyItem(it,1);saveAll()}
+function dropItem(it){items=items.filter(x=>x.id!==it.id);applyItem(it,-1);saveAll()}
+const MON_P=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const MON_S=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const kfmt=n=>{n=Math.round(n);if(n>=1e6)return (n/1e6).toFixed(1).replace('.',',').replace(',0','')+' млн';if(n>=1e4)return Math.round(n/1e3)+' тыс';if(n>=1e3)return (n/1e3).toFixed(1).replace('.',',').replace(',0','')+' тыс';return String(n)};
+let toastTimer=0;
+function hideToast(){clearTimeout(toastTimer);$('toast').classList.remove('on')}
+function toast(text,label,fn){
+  clearTimeout(toastTimer);
+  $('toastT').textContent=text;
+  const b=$('toastB');b.hidden=!label;if(label)b.textContent=label;
+  b.onclick=()=>{hideToast();if(fn)fn()};
+  $('toast').classList.add('on');
+  toastTimer=setTimeout(hideToast,label?5000:2600);
+}
 let cur=new Date();cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 let selCat=cats[0];
 let selW=wallets.length?wallets[0].id:'';
 
 /* Кошельки */
+function goalHTML(w){
+  if(!(w.goal>0))return '';
+  const p=Math.max(0,Math.min(100,w.balance/w.goal*100));
+  return `<span class="wg"><span class="bar"><b style="width:${p.toFixed(1)}%"></b></span><span>${w.balance>=w.goal?'Цель достигнута':Math.floor(p)+'% от <span class="pv">'+fmt(w.goal)+'</span>'}</span></span>`;
+}
 function renderWallets(){
   $('wallets').innerHTML=wallets.map(w=>`<button class="wcard" data-w="${w.id}" style="background:${wGrad(w)}">
-      <span class="wn">${esc(w.name)}</span><span class="wb num">${fmt(w.balance)}</span></button>`).join('')
+      <span class="wn">${esc(w.name)}</span><span class="wfoot">${goalHTML(w)}<span class="wb num">${fmt(w.balance)}</span></span></button>`).join('')
     +(wallets.length?'':`<button class="wcard add" id="addWalletCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить кошелёк</button>`);
   $('wallets').classList.toggle('one',!wallets.length);
   const all=wallets.reduce((s,w)=>s+w.balance,0);
-  $('wsum').textContent=wallets.length>1?`Всего: ${fmt(all)}`:(wallets.length?'Нажми на кошелёк, чтобы пополнить или изменить сумму':'Добавь кошелёк — траты будут списываться с него');
+  $('wsum').innerHTML=pvx(wallets.length>1?`Всего: ${fmt(all)}`:(wallets.length?'Нажми на кошелёк, чтобы пополнить, перевести или изменить сумму':'Добавь кошелёк — траты будут списываться с него'));
   $('wallets').querySelectorAll('[data-w]').forEach(el=>el.onclick=()=>openWallet(el.dataset.w));
   const newWallet=async()=>{
     const r=await dlg({title:'Новый кошелёк',fields:[{label:'Назови кошелёк',ph:'Например, Наличные'},{label:'Сколько там сейчас',ph:'0 ₽',num:true}],ok:'Добавить'});
@@ -424,14 +848,22 @@ function renderWallets(){
   const ac=$('addWalletCard');if(ac)ac.onclick=newWallet;
   renderWChips();
 }
+const CHECK='<i class="wck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
 function renderWChips(){
   $('wBlock').hidden=!wallets.length;
-  const list=[...wallets.map(w=>({id:w.id,name:w.name})),{id:'',name:'Не списывать'}];
-  $('wchips').innerHTML=list.map(w=>`<button class="${w.id===selW?'on':''}" data-s="${w.id}">${esc(w.name)}</button>`).join('');
-  $('wchips').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{selW=b.dataset.s;renderWChips()});
+  const list=[...wallets.map(w=>({id:w.id,name:w.name,sub:fmt(w.balance),pal:wPal(w)})),{id:'',name:'Не списывать',sub:'без кошелька',pal:NOWAL,txt:true}];
+  const box=$('wchips'),sl=box.scrollLeft;
+  box.innerHTML=list.map(w=>{
+    const on=w.id===selW,[a,b]=w.pal;
+    return `<button class="wt${on?' on':''}" data-s="${w.id}" role="radio" aria-checked="${on}" style="--wc:${b}${on?`;background:linear-gradient(135deg,${a},${b})`:''}">`
+      +`<span class="wtn">${esc(w.name)}</span><span class="wtb${w.txt?' txt':' num'}">${esc(w.sub)}</span>${on?CHECK:''}</button>`;
+  }).join('');
+  box.scrollLeft=sl;
+  box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{selW=b.dataset.s;renderWChips()});
   updateHint();
 }
 
+function pluralR(n){const a=n%10,b=n%100;if(a===1&&b!==11)return'запись';if(a>=2&&a<=4&&(b<10||b>=20))return'записи';return'записей'}
 function plural(n){const a=n%10,b=n%100;if(a===1&&b!==11)return'трата';if(a>=2&&a<=4&&(b<10||b>=20))return'траты';return'трат'}
 function dayLabel(d){
   const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);
@@ -442,15 +874,18 @@ function dayLabel(d){
 /* Месяц, вкладки, общий вид */
 let view='home',q='';
 function monthLabel(){const mn=cur.toLocaleDateString('ru-RU',{month:'long'});return mn.charAt(0).toUpperCase()+mn.slice(1)+(cur.getFullYear()===new Date().getFullYear()?'':' '+cur.getFullYear())}
+// all — всё за месяц (траты, пополнения, переводы), m — только траты: итоги, колесо и сравнения считаются по ним
 function monthStats(d=cur,maxDay=31){
-  const m=items.filter(i=>{const t=new Date(i.date);return t.getFullYear()===d.getFullYear()&&t.getMonth()===d.getMonth()&&t.getDate()<=maxDay}).sort((a,b)=>b.date-a.date);
+  const all=items.filter(i=>{const t=new Date(i.date);return t.getFullYear()===d.getFullYear()&&t.getMonth()===d.getMonth()&&t.getDate()<=maxDay}).sort((a,b)=>b.date-a.date);
+  const m=all.filter(isExp);
   const sum=m.reduce((s,i)=>s+i.amount,0);
+  const inc=all.filter(i=>isIn(i)&&i.inc).reduce((s,i)=>s+i.amount,0); // пополнения, отмеченные как доход
   const by={},cnt={};
   m.forEach(i=>{by[i.cat]=(by[i.cat]||0)+i.amount;cnt[i.cat]=(cnt[i.cat]||0)+1});
   const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]);
-  return {m,sum,arr,cnt};
+  return {all,m,sum,arr,cnt,inc};
 }
-function shiftMonth(n){cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);render()}
+function shiftMonth(n){cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);selDay=null;render()}
 function setView(v){
   view=v;
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));
@@ -459,18 +894,102 @@ function setView(v){
 }
 
 /* Строки трат */
-function rowHTML(i){
+function cellHTML(i){
   const w=i.wallet&&wallets.find(x=>x.id===i.wallet);
-  const meta=[i.note,w&&w.name].filter(Boolean).map(esc).join(' · ');
+  const meta=[i.rec?'↻ '+(i.note||'регулярный платёж'):i.note,w&&w.name].filter(Boolean).map(esc).join(' · ');
+  if(isTr(i)){
+    const route=[(wById(i.from)||{name:i.fn||'—'}).name,(wById(i.to)||{name:i.tn||'—'}).name].map(esc).join(' → ');
+    return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#5e5ce6">${svgI('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',2.3)}</span><div class="body"><div class="t"><div>Перевод</div><div class="m">${route}</div></div>
+    <div class="v num">${fmt(i.amount)}</div></div></button>`;
+  }
+  if(isIn(i))return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#34c759">${svgI('<path d="M12 5v14M5 12h14"/>',2.6)}</span><div class="body"><div class="t"><div>${i.inc?'Доход':'Пополнение'}</div>${meta?`<div class="m">${meta}</div>`:''}</div>
+    <div class="v num pos">+${fmt(i.amount)}</div></div></button>`;
   return `<button class="cell" data-id="${i.id}">${catIcon(i.cat)}<div class="body"><div class="t"><div>${esc(i.cat)}</div>${meta?`<div class="m">${meta}</div>`:''}</div>
     <div class="v num">−${fmt(i.amount)}</div></div></button>`;
 }
+const SW_REP=`<div class="swa rep">${svgI('<path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/>')}<span>Повторить</span></div>`;
+const SW_DEL=`<div class="swa del"><span>Удалить</span>${svgI('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 001 1h8a1 1 0 001-1l1-12M9 7V4h6v3"/>')}</div>`;
+// Строка со свайпом: под ней лежат цветные действия, сама строка (.cell) сдвигается пальцем
+const rowHTML=i=>`<div class="swr" data-rep="${isExp(i)?1:0}">${isExp(i)?SW_REP:''}${SW_DEL}${cellHTML(i)}</div>`;
 function groupedHTML(list){
   const groups=[];
   list.forEach(i=>{const k=dayLabel(i.date);const g=groups[groups.length-1];if(g&&g.k===k)g.a.push(i);else groups.push({k,a:[i]})});
   return groups.map(g=>`<div class="day">${esc(g.k)}</div><div class="group">${g.a.map(rowHTML).join('')}</div>`).join('');
 }
-function bindRows(root){root.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openSheet(items.find(i=>i.id===b.dataset.id)))}
+function bindRows(root){
+  root.querySelectorAll('.cell[data-id]').forEach(b=>b.onclick=()=>{
+    if(Date.now()-swipedAt<400)return; // после свайпа нажатие не считается
+    const it=items.find(i=>i.id===b.dataset.id);if(!it)return;
+    if(isIn(it))openIn(it);else if(isTr(it))openTr(it);else openSheet(it);
+  });
+  swipeRows(root);
+}
+/* Свайпы по строкам: влево — удалить, вправо — повторить трату. Каждое действие можно отменить. */
+let swipedAt=0;
+const itemTitle=i=>isTr(i)?'Перевод':isIn(i)?(i.inc?'Доход':'Пополнение'):(i.note||i.cat);
+function swipeRows(root){
+  root.querySelectorAll('.swr').forEach(row=>{
+    const cell=row.querySelector('.cell'),canRep=row.dataset.rep==='1',T=96;
+    let x0=0,y0=0,dx=0,mode=0,pid=-1; // mode: 0 — ждём, 1 — тянем строку, -1 — это прокрутка
+    const reset=anim=>{cell.style.transition=anim?'transform .26s cubic-bezier(.32,.72,0,1)':'';cell.style.transform='';row.classList.remove('l','r','go')};
+    const finish=kind=>{
+      cell.style.transition='transform .2s ease-out';cell.style.transform=`translateX(${kind==='del'?'-105%':'105%'})`;
+      setTimeout(()=>{
+        const it=items.find(x=>x.id===cell.dataset.id);if(!it){render();return}
+        if(kind==='del'){
+          const snap={...it};dropItem(it);render();
+          toast(`Удалено: ${itemTitle(snap)} ${fmt(snap.amount)}`,'Вернуть',()=>{addItem(snap);render()});
+        }else{
+          const n={...it,id:newId(),date:Date.now(),wallet:wById(it.wallet)?it.wallet:''};delete n.rec;
+          const now=new Date();cur=new Date(now.getFullYear(),now.getMonth(),1);
+          addItem(n);render();
+          toast(limitNote(n.cat,n.amount)||`Повторено: ${n.note||n.cat} ${fmt(n.amount)}`,'Отменить',()=>{dropItem(n);render()});
+        }
+      },190);
+    };
+    row.addEventListener('pointerdown',e=>{if(pid!==-1||(e.pointerType==='mouse'&&e.button!==0))return;pid=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;mode=0});
+    row.addEventListener('pointermove',e=>{
+      if(e.pointerId!==pid||mode===-1)return;
+      const mx=e.clientX-x0,my=e.clientY-y0;
+      if(mode===0){
+        if(Math.abs(mx)<8&&Math.abs(my)<8)return;
+        if(Math.abs(mx)<=Math.abs(my)*1.4){mode=-1;return}
+        mode=1;cell.style.transition='none';try{row.setPointerCapture(pid)}catch(_){}
+      }
+      dx=mx;if(dx>0&&!canRep)dx=Math.min(dx*.15,12); // вправо нечего повторять: лишь лёгкое сопротивление
+      cell.style.transform=`translateX(${dx}px)`;
+      row.classList.toggle('l',dx<0);row.classList.toggle('r',dx>0&&canRep);
+      row.classList.toggle('go',dx<=-T||(canRep&&dx>=T));
+    });
+    const end=e=>{
+      if(e.pointerId!==pid)return;
+      const was=mode;pid=-1;mode=0;
+      if(was!==1)return;
+      swipedAt=Date.now();
+      if(e.type==='pointercancel')reset(true);
+      else if(dx<=-T)finish('del');else if(canRep&&dx>=T)finish('rep');else reset(true);
+    };
+    row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);
+  });
+}
+// Нажатие на перевод: можно удалить, деньги вернутся в исходный кошелёк
+async function openTr(it){
+  const f=wById(it.from),t=wById(it.to);
+  const when=new Date(it.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const route=`${f?f.name:it.fn||'—'} → ${t?t.name:it.tn||'—'}`;
+  const tail=f||t?`Если удалить, деньги вернутся${f?` в «${f.name}»`:''}${f&&t?' и':''}${t?` уйдут из «${t.name}»`:''}.`:'Запись исчезнет из истории.';
+  if(!await dlg({title:`Перевод ${fmt(it.amount)}`,text:`${route}, ${when}. ${tail}`,ok:'Удалить',danger:true}))return;
+  dropItem(it);render();
+}
+// Нажатие на пополнение: можно удалить запись, сумма вычтется из кошелька
+async function openIn(it){
+  const w=wById(it.wallet);
+  const when=new Date(it.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const head=[w&&w.name,when].filter(Boolean).join(', ')+(it.note?` · ${it.note}`:'');
+  const tail=w?`Если удалить, из кошелька вычтется ${fmt(it.amount)}.`:'Запись исчезнет из истории.';
+  if(!await dlg({title:`${it.inc?'Доход':'Пополнение'} +${fmt(it.amount)}`,text:`${head}. ${tail}`,ok:'Удалить',danger:true}))return;
+  dropItem(it);render();
+}
 
 /* Обзор */
 function miniRing(arr,sum){
@@ -479,6 +998,70 @@ function miniRing(arr,sum){
     const len=v/sum*C,vis=Math.max(len-gap,1),off=acc+gap/2;acc+=len;
     return `<circle cx="50" cy="50" r="${R}" stroke-width="14" style="stroke:${catColor(c)}" stroke-dasharray="${vis.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"/>`;
   }).join('');
+}
+// Две карточки под итогом: бюджет и баланс месяца. Показываются, только если есть что показать.
+function renderDuo(st){
+  const bal=$('balCard');
+  if(st.inc>0){
+    const b=r2(st.inc-st.sum);
+    bal.hidden=false;
+    bal.innerHTML=`<div class="ml">Баланс месяца</div><div class="mv num ${b<0?'neg':'pos'}">${b<0?'−':'+'}${fmt(Math.abs(b))}</div><div class="ms">доход ${fmt(st.inc)}</div>`;
+  }else bal.hidden=true;
+  if(typeof renderBudget==='function')renderBudget(st);
+  const n=[$('budCard'),bal].filter(x=>!x.hidden).length;
+  $('duo').hidden=!n;$('duo').classList.toggle('one',n===1);
+}
+const monthDays=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+const spentIn=(st,cat)=>{const e=st.arr.find(([c])=>c===cat);return e?e[1]:0};
+function renderBudget(st){
+  const c=$('budCard'),B=prefs.budget;
+  if(!(B>0)){c.hidden=true;return}
+  c.hidden=false;
+  const left=r2(B-st.sum),now=new Date();
+  const isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();
+  const cls=st.sum>=B?'bad':st.sum>=B*.8?'warn':'';
+  let sub='из '+fmt(B);
+  if(left>0&&isCur){const dl=monthDays(cur)-now.getDate()+1;sub=dl>1?`~${fmt(left/dl)} в день`:'на сегодня'}
+  c.innerHTML=`<div class="ml">${left<0?'Перерасход':'Осталось'}</div><div class="mv num${left<0?' neg':''}">${fmt(Math.abs(left))}</div><span class="bar ${cls}"><b style="width:${Math.min(100,st.sum/B*100).toFixed(1)}%"></b></span><div class="ms">${sub}</div>`;
+}
+async function editBudget(){
+  const r=await dlg({title:'Бюджет на месяц',text:'Сколько хочешь тратить за месяц? На обзоре появится, сколько осталось и сколько можно тратить в день.',fields:[{label:'Сумма',ph:'0 ₽',num:true,val:prefs.budget>0?prefs.budget:''}],ok:'Сохранить',extra:prefs.budget>0?'Убрать бюджет':null});
+  if(r===null)return;
+  if(r==='extra')delete prefs.budget;
+  else{const n=num(r[0]);if(!(n>0))return info('Введи сумму больше нуля');prefs.budget=r2(n)}
+  savePrefs();render();
+}
+$('budCard').onclick=editBudget;$('budBtn').onclick=editBudget;
+// Подсказка сразу после новой траты: лимит категории или бюджет месяца подходят к концу
+function limitNote(cat,a){
+  const st=monthStats(),m=metaOf(cat),lim=m&&m.limit>0?m.limit:0,v=spentIn(st,cat),B=prefs.budget>0?prefs.budget:0;
+  if(lim&&v>=lim&&v-a<lim)return v>lim?`«${cat}»: лимит превышен на ${fmt(v-lim)}`:`«${cat}»: лимит исчерпан`;
+  if(B&&st.sum>=B&&st.sum-a<B)return st.sum>B?`Бюджет месяца превышен на ${fmt(st.sum-B)}`:'Бюджет месяца исчерпан';
+  if(lim&&v>=lim*.8&&v-a<lim*.8)return `«${cat}»: потрачено ${Math.round(v/lim*100)}% лимита`;
+  if(B&&st.sum>=B*.8&&st.sum-a<B*.8)return `Потрачено ${Math.round(st.sum/B*100)}% бюджета`;
+  return '';
+}
+// Повторяющиеся траты (категория, сумма, комментарий) за последние 4 месяца: добавляются одним касанием, кошелёк берётся из последней такой траты
+function frequent(){
+  const since=Date.now()-120*864e5,map=new Map();
+  items.forEach(i=>{
+    if(!isExp(i)||i.rec||i.date<since)return;
+    const k=[i.cat,i.amount,(i.note||'').trim().toLowerCase()].join('|'),e=map.get(k);
+    if(e){e.n++;if(i.date>e.it.date)e.it=i}else map.set(k,{n:1,it:i});
+  });
+  return [...map.values()].filter(e=>e.n>=2).sort((a,b)=>b.n-a.n||b.it.date-a.it.date).slice(0,8).map(e=>e.it);
+}
+function quickAdd(src){
+  const n={id:newId(),amount:src.amount,cat:src.cat,note:src.note||'',date:Date.now(),wallet:wById(src.wallet)?src.wallet:''};
+  const now=new Date();cur=new Date(now.getFullYear(),now.getMonth(),1);
+  addItem(n);render();
+  toast(limitNote(n.cat,n.amount)||`Добавлено: ${n.note||n.cat} ${fmt(n.amount)}`,'Отменить',()=>{dropItem(n);render()});
+}
+function renderFreq(){
+  const list=frequent();
+  $('freqSec').hidden=!list.length;
+  $('fchips').innerHTML=list.map((it,k)=>`<button class="fchip" data-k="${k}" aria-label="Добавить: ${esc(it.note||it.cat)} ${it.amount} рублей">${catIcon(it.cat)}<span class="fn">${esc(it.note||it.cat)}</span><span class="fa num">${fmt(it.amount)}</span></button>`).join('');
+  $('fchips').querySelectorAll('.fchip').forEach(b=>b.onclick=()=>quickAdd(list[+b.dataset.k]));
 }
 function renderHome(){
   const st=monthStats();
@@ -491,13 +1074,15 @@ function renderHome(){
   const dl=$('delta');
   if(prev>0&&st.sum>0){
     const p=Math.round((st.sum-prev)/prev*100);
-    const pmg=['январю','февралю','марту','апрелю','маю','июню','июлю','августу','сентябрю','октябрю','ноябрю','декабрю'][pd.getMonth()];
+    const pmg=MON_D[pd.getMonth()];
     dl.className='delta '+(p>0?'up':'down');
     dl.textContent=(p>0?'+':p<0?'−':'')+Math.abs(p)+'% к '+pmg;
     dl.hidden=p===0;
   }else{dl.hidden=true;dl.textContent=''}
   $('mini').innerHTML=miniRing(st.arr,st.sum||1);
   document.documentElement.style.setProperty('--glow',st.arr.length?catColor(st.arr[0][0]):'#007aff');
+  renderDuo(st);
+  renderFreq();
   renderWallets();
   const rec=st.m.slice(0,5);
   $('recent').innerHTML=rec.length?`<div class="group">${rec.map(rowHTML).join('')}</div>`
@@ -507,35 +1092,195 @@ function renderHome(){
 }
 
 /* История */
+let F={cat:'',wal:'',per:''}; // фильтры: категория (или @in — пополнения, @tr — переводы), кошелёк, половина месяца
+const anyF=()=>!!(F.cat||F.wal||F.per);
+function passF(i){
+  if(F.cat==='@in'){if(!isIn(i))return false}
+  else if(F.cat==='@tr'){if(!isTr(i))return false}
+  else if(F.cat&&(!isExp(i)||i.cat!==F.cat))return false;
+  if(F.wal&&(isTr(i)?i.from!==F.wal&&i.to!==F.wal:i.wallet!==F.wal))return false;
+  if(F.per){const d=new Date(i.date).getDate();if(F.per==='1'?d>15:d<16)return false}
+  return true;
+}
+const DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
+const CHK=svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3).replace('<svg','<svg class="chk"');
+const IN_TILE=`<span class="ic" style="background:#34c759">${svgI('<path d="M12 5v14M5 12h14"/>',2.6)}</span>`;
+const TR_TILE=`<span class="ic" style="background:#5e5ce6">${svgI('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',2.3)}</span>`;
+function renderFbar(){
+  const cn=F.cat==='@in'?'Пополнения':F.cat==='@tr'?'Переводы':F.cat;
+  const wn=F.wal?((wById(F.wal)||{}).name||'Кошелёк'):'';
+  const pn={'1':'1–15 числа','2':'С 16 числа'}[F.per]||'';
+  const pills=[['cat','Категория',cn],...(wallets.length>1||F.wal?[['wal','Кошелёк',wn]]:[]),['per','Период',pn]];
+  $('fbar').innerHTML=pills.map(([k,l,v])=>`<button class="fp${v?' on':''}" data-f="${k}"><span>${esc(v||l)}</span>${DOWN}</button>`).join('')+(anyF()?'<button class="fp x" data-f="x">Сбросить</button>':'');
+  $('fbar').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>pickFilter(b.dataset.f));
+}
+async function pickFilter(k){
+  if(k==='x'){F={cat:'',wal:'',per:''};renderHistory();return}
+  let title,options;
+  if(k==='cat'){
+    const st=monthStats();title='Категория';
+    options=[{v:'',t:'Все категории'},...st.arr.map(([c])=>({v:c,t:c,icon:catIcon(c)}))];
+    if(st.all.some(isIn))options.push({v:'@in',t:'Пополнения',icon:IN_TILE});
+    if(st.all.some(isTr))options.push({v:'@tr',t:'Переводы',icon:TR_TILE});
+    if(F.cat&&!options.some(o=>o.v===F.cat))options.push({v:F.cat,t:F.cat==='@in'?'Пополнения':F.cat==='@tr'?'Переводы':F.cat});
+  }else if(k==='wal'){title='Кошелёк';options=[{v:'',t:'Все кошельки'},...wallets.map(w=>({v:w.id,t:w.name}))]}
+  else{title='Период';options=[{v:'',t:'Весь месяц'},{v:'1',t:'1–15 числа'},{v:'2',t:'С 16 числа до конца месяца'}]}
+  const r=await choose({title,options,value:F[k]});
+  if(r===null)return;
+  F[k]=r;renderHistory();
+}
+// Универсальный выбор из списка в шторке; вернёт значение или null, если закрыли
+let pickDone=null;
+function choose({title,options,value}){
+  return new Promise(res=>{
+    $('pTitle').textContent=title;
+    $('pList').innerHTML=options.map((o,i)=>`<button class="cell" data-i="${i}">${o.icon||''}<div class="body"><div class="t">${esc(o.t)}</div>${o.v===value?CHK:''}</div></button>`).join('');
+    const done=v=>{pickDone=null;$('pickOv').classList.remove('open');res(v)};
+    pickDone=()=>done(null);
+    $('pList').onclick=e=>{const b=e.target.closest('[data-i]');if(b)done(options[+b.dataset.i].v)};
+    $('pClose').onclick=()=>done(null);
+    $('pickOv').onclick=e=>{if(e.target===$('pickOv'))done(null)};
+    $('pickOv').querySelector('.sheet').scrollTop=0;
+    $('pickOv').classList.add('open');
+  });
+}
 function renderHistory(){
   const st=monthStats(),f=q.trim().toLowerCase();
-  const list=f?st.m.filter(i=>(i.cat+' '+(i.note||'')).toLowerCase().includes(f)):st.m;
-  const sum=list.reduce((s,i)=>s+i.amount,0);
-  $('hsum').textContent=list.length?`${list.length} ${plural(list.length)} · ${fmt(sum)}`:'';
-  $('list').innerHTML=list.length?groupedHTML(list):`<div class="group"><div class="empty">${f?'Ничего не найдено':'В этом месяце трат нет'}</div></div>`;
+  let list=st.all.filter(passF);
+  if(f)list=list.filter(i=>(i.cat+' '+(i.note||'')).toLowerCase().includes(f));
+  const exp=list.filter(isExp),inc=list.filter(isIn);
+  const sum=exp.reduce((s,i)=>s+i.amount,0),incSum=inc.reduce((s,i)=>s+i.amount,0);
+  $('hsum').innerHTML=(exp.length?`<span>${exp.length} ${plural(exp.length)} · <span class="pv">${fmt(sum)}</span></span>`:'<span></span>')
+    +(inc.length?`<span class="pos">пополнено <span class="pv">+${fmt(incSum)}</span></span>`:'');
+  $('list').innerHTML=list.length?groupedHTML(list):`<div class="group"><div class="empty">${f||anyF()?'Ничего не найдено':'В этом месяце записей нет'}</div></div>`;
+  renderFbar();
   bindRows($('list'));
 }
 
 /* Ещё */
-async function removeCat(c){
-  if(!await dlg({title:`Удалить категорию «${c}»?`,text:'Траты останутся.',ok:'Удалить',danger:true}))return;
-  cats=cats.filter(x=>x!==c);save('traty_cats',cats);
-  if(selCat===c)selCat=cats[0];renderMore();
-}
-async function newCat(){
-  const r=await dlg({title:'Новая категория',fields:[{ph:'Например, Подарки'}],ok:'Добавить'});
-  const n=r&&r[0].trim();
-  if(n&&!cats.includes(n)){cats.push(n);save('traty_cats',cats);selCat=n}
-  renderChips();renderMore();
-}
 function renderMore(){
-  $('catList').innerHTML=cats.length?cats.map(c=>`<button class="cell" data-c="${esc(c)}">${catIcon(c)}<div class="body"><div class="t">${esc(c)}</div></div></button>`).join('')
+  $('budVal').textContent=prefs.budget>0?fmt(prefs.budget):'Не задан';$('budVal').classList.toggle('pv',prefs.budget>0);
+  $('pinVal').textContent=prefs.pin?'Включён':'Выключен';
+  $('recList').innerHTML=recs.length?recs.map(r=>{
+    const w=wById(r.wallet),nx=nextDue(r).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    return `<button class="cell" data-r="${r.id}">${catIcon(r.cat)}<div class="body"><div class="t"><div>${esc(r.note||r.cat)}</div><div class="m">${esc(`каждое ${r.day}-е число`+(w?' · '+w.name:'')+` · дальше ${nx}`)}</div></div><div class="v num">${fmt(r.amount)}</div></div></button>`}).join('')
+    :'<div class="empty">Платежей пока нет</div>';
+  $('recList').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>openSheet(null,recs.find(r=>r.id===b.dataset.r)));
+  $('catList').innerHTML=cats.length?cats.map(c=>{const lim=(metaOf(c)||{}).limit;return `<button class="cell" data-c="${esc(c)}">${catIcon(c)}<div class="body"><div class="t"><div>${esc(c)}</div>${lim>0?`<div class="m">Лимит <span class="pv">${fmt(lim)}</span> в месяц</div>`:''}</div>${svgI('<path d="M9 5l7 7-7 7"/>',2.6).replace('<svg','<svg class="chev"')}</div></button>`}).join('')
     :'<div class="empty">Категорий нет. Добавь свою.</div>';
-  $('catList').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>removeCat(b.dataset.c));
+  $('catList').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openCat(b.dataset.c));
 }
 function render(){
   document.querySelectorAll('.mname').forEach(e=>e.textContent=monthLabel());
-  renderHome();renderHistory();renderMore();
+  renderHome();renderHistory();renderStats();renderMore();renderBk();
+}
+/* Анализ: подсказки, лимиты, график по 12 месяцам, календарь трат, места */
+let selDay=null; // выбранный день в календаре
+const MON_D=['январю','февралю','марту','апрелю','маю','июню','июлю','августу','сентябрю','октябрю','ноябрю','декабрю'];
+const WD_PL=['воскресеньям','понедельникам','вторникам','средам','четвергам','пятницам','субботам']; // по getDay()
+const ICO={up:'<path d="M7 17L17 7M9 7h8v8"/>',down:'<path d="M7 7l10 10M17 9v8H9"/>',flag:'<path d="M5 21V4M5 5h11l-2 4 2 4H5"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.01"/>'};
+const CHEV=svgI('<path d="M9 5l7 7-7 7"/>',3);
+const insTile=(p,color)=>`<span class="ic" style="background:${color}">${svgI(p)}</span>`;
+// Подсказки: что изменилось и на что обратить внимание (не больше четырёх, самые важные сверху)
+function insights(){
+  const now=new Date(),isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();
+  const maxDay=isCur?now.getDate():31,st=monthStats(),same=monthStats(cur,maxDay);
+  if(!st.m.length)return []; // в пустом месяце сравнивать нечего
+  const pd=new Date(cur.getFullYear(),cur.getMonth()-1,1),prev=monthStats(pd,maxDay),B=prefs.budget>0?prefs.budget:0;
+  const out=[];
+  cats.forEach(c=>{ // лимиты категорий
+    const lim=(metaOf(c)||{}).limit;if(!(lim>0))return;
+    const v=spentIn(st,c);
+    if(v>=lim)out.push({p:100+v/lim,ic:ICO.alert,col:'#ff3b30',t:v>lim?`${c}: лимит превышен на ${fmt(v-lim)}`:`${c}: лимит исчерпан`,s:`Потрачено ${fmt(v)} при лимите ${fmt(lim)}`});
+    else if(v>=lim*.8)out.push({p:60+v/lim,ic:ICO.alert,col:'#ff9500',t:`${c}: потрачено ${Math.round(v/lim*100)}% лимита`,s:`${fmt(v)} из ${fmt(lim)}`});
+  });
+  let up=null,down=null; // категории, где траты заметно выросли или упали к тому же сроку прошлого месяца
+  if(!isCur||now.getDate()>=7)new Set([...same.arr.map(e=>e[0]),...prev.arr.map(e=>e[0])]).forEach(c=>{ // в первые дни месяца сравнение слишком шумное
+    const a=spentIn(same,c),b=spentIn(prev,c),d=a-b;
+    if(b>0&&d>=500&&d/b>=.25&&(!up||d>up.d))up={c,a,b,d};
+    if(b>0&&-d>=500&&-d/b>=.25&&(!down||-d>-down.d))down={c,a,b,d};
+  });
+  const mp=MON_P[pd.getMonth()];
+  if(up)out.push({p:80,ic:ICO.up,col:'#ff9500',t:`${up.c}: на ${Math.round(up.d/up.b*100)}% больше`,s:`${fmt(up.a)} против ${fmt(up.b)} в ${mp}`});
+  if(down)out.push({p:50,ic:ICO.down,col:'#34c759',t:`${down.c}: на ${Math.round(-down.d/down.b*100)}% меньше`,s:`${fmt(down.a)} против ${fmt(down.b)} в ${mp}`});
+  if(B&&isCur&&now.getDate()>=3&&st.sum>0&&st.sum<B){ // прогноз по бюджету
+    const proj=st.sum/now.getDate()*monthDays(cur);
+    if(proj>B)out.push({p:90,ic:ICO.flag,col:'#ff9500',t:'При таком темпе выйдешь за бюджет',s:`Прогноз ${fmt(proj)} при бюджете ${fmt(B)}`});
+    else out.push({p:40,ic:ICO.flag,col:'#34c759',t:'Бюджет вписывается',s:`Прогноз около ${fmt(proj)} из ${fmt(B)}`});
+  }
+  if(st.inc>0){const b=r2(st.inc-st.sum);out.push({p:45,ic:ICON_LIB.coins,col:b>=0?'#34c759':'#ff3b30',t:b>=0?`Отложено ${Math.round(b/st.inc*100)}% дохода`:`Расходы больше дохода на ${fmt(-b)}`,s:`Доход ${fmt(st.inc)}, потрачено ${fmt(st.sum)}`})}
+  { // день недели, в который уходит больше всего (последние 90 дней)
+    const end=isCur?now:new Date(cur.getFullYear(),cur.getMonth()+1,0,23,59,59),from=end.getTime()-90*864e5;
+    const ws=[0,0,0,0,0,0,0],wd=[0,0,0,0,0,0,0];let tot=0,cnt=0;
+    items.forEach(i=>{if(isExp(i)&&i.date>from&&i.date<=end.getTime()){ws[new Date(i.date).getDay()]+=i.amount;tot+=i.amount;cnt++}});
+    for(let k=0;k<91;k++)wd[new Date(end.getTime()-k*864e5).getDay()]++;
+    if(cnt>=12){
+      let best=0;for(let k=1;k<7;k++)if(ws[k]/wd[k]>ws[best]/wd[best])best=k;
+      const avg=ws[best]/wd[best];
+      if(avg>=tot/91*1.35&&avg>=300)out.push({p:30,ic:ICO.cal,col:'#5e5ce6',t:`Больше всего тратишь по ${WD_PL[best]}`,s:`В среднем ${fmt(avg)} в такой день`});
+    }
+  }
+  if(st.m.length>=3){const big=st.m.reduce((a,b)=>b.amount>a.amount?b:a);out.push({p:20,ic:ICON_LIB.star,col:'#af52de',t:`Самая крупная трата — ${fmt(big.amount)}`,s:`${big.note||big.cat}, ${new Date(big.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}`})}
+  return out.sort((a,b)=>b.p-a.p).slice(0,4);
+}
+function renderStats(){
+  if(view!=='stats')return;
+  const box=$('stats'),st=monthStats(),now=new Date(),nowM=new Date(now.getFullYear(),now.getMonth(),1);
+  const isCur=cur.getTime()===nowM.getTime(),ins=insights();
+  let h=`<section class="sec"><div class="sh"><h2>Подсказки</h2></div>`+(ins.length
+    ?`<div class="group">${ins.map(i=>`<div class="cell wrap">${insTile(i.ic,i.col)}<div class="body"><div class="t"><div>${pvx(i.t)}</div><div class="m">${pvx(i.s)}</div></div></div></div>`).join('')}</div>`
+    :'<div class="group"><div class="empty">Подсказки появятся, когда накопятся траты за пару недель</div></div>')+'</section>';
+  // бюджет и лимиты категорий
+  const limits=cats.filter(c=>(metaOf(c)||{}).limit>0);
+  if(prefs.budget>0||limits.length){
+    const row=(attr,tile,name,v,lim)=>`<button class="cell" ${attr}>${tile}<div class="body lb"><div class="lt"><div class="ln">${esc(name)}</div><div class="lv num">${fmt(v)} из ${fmt(lim)}</div></div><span class="bar ${v>=lim?'bad':v>=lim*.8?'warn':''}"><b style="width:${Math.min(100,v/lim*100).toFixed(1)}%"></b></span></div></button>`;
+    h+=`<section class="sec"><div class="sh"><h2>Бюджет и лимиты</h2></div><div class="group">`
+      +(prefs.budget>0?row('data-bud="1"',insTile(ICON_LIB.coins,'#007aff'),'Бюджет',st.sum,prefs.budget):'')
+      +limits.map(c=>row(`data-lc="${esc(c)}"`,catIcon(c),c,spentIn(st,c),metaOf(c).limit)).join('')+'</div></section>';
+  }
+  // график: 12 месяцев, выбранный подсвечен; нажатие на столбик переключает месяц
+  let end=cur>nowM?cur:nowM,start=new Date(end.getFullYear(),end.getMonth()-11,1);
+  if(cur<start)start=cur;
+  const ms=[];for(let k=0;k<12;k++){const d=new Date(start.getFullYear(),start.getMonth()+k,1);ms.push({d,sum:monthStats(d).sum})}
+  const mx=Math.max(...ms.map(m=>m.sum),1),maxI=ms.reduce((a,m,i)=>m.sum>ms[a].sum?i:a,0);
+  const pd=new Date(cur.getFullYear(),cur.getMonth()-1,1),prevSum=monthStats(pd,isCur?now.getDate():31).sum;
+  let dtxt='Колесо трат',dcls='';
+  if(prevSum>0&&st.sum>0){const p=Math.round((st.sum-prevSum)/prevSum*100);if(p!==0){dtxt=(p>0?'+':'−')+Math.abs(p)+'% к '+MON_D[pd.getMonth()];dcls=p>0?'up':'down'}}
+  h+=`<section class="sec"><div class="sh"><h2>По месяцам</h2></div><div class="card mchart">
+    <button class="mcap" id="mcap" aria-label="Открыть колесо трат"><span><b>${esc(monthLabel())}</b> <span class="num">${fmt(st.sum)}</span></span><span class="md ${dcls}">${esc(dtxt)}${CHEV}</span></button>
+    <div class="mbars">${ms.map((m,i)=>{const on=m.d.getTime()===cur.getTime();return `<button class="mcol${on?' on':''}" data-m="${i}" aria-pressed="${on}" aria-label="${esc(m.d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}))}: ${fmt(m.sum)}">${m.sum>0&&(on||i===maxI)?`<span class="mbv num">${kfmt(m.sum)}</span>`:''}<span class="mb" style="height:${m.sum?Math.max(2,m.sum/mx*100).toFixed(1):0}%"></span></button>`}).join('')}</div>
+    <div class="mlabs">${ms.map(m=>`<span class="${m.d.getTime()===cur.getTime()?'on':''}">${MON_S[m.d.getMonth()]}</span>`).join('')}</div></div></section>`;
+  // календарь: чем темнее, тем больше потрачено в этот день
+  const dim=monthDays(cur),off=(new Date(cur.getFullYear(),cur.getMonth(),1).getDay()+6)%7,perDay=Array(dim+1).fill(0);
+  st.m.forEach(i=>{perDay[new Date(i.date).getDate()]+=i.amount});
+  const dmax=Math.max(...perDay,1);if(selDay>dim)selDay=null;
+  let cells='<span class="cd e"></span>'.repeat(off);
+  for(let d=1;d<=dim;d++){
+    const v=perDay[d],fut=cur>nowM||(isCur&&d>now.getDate()),a=v>0?.16+.84*Math.sqrt(v/dmax):0;
+    cells+=`<button class="cd${v?'':' z'}${fut?' f':''}${isCur&&d===now.getDate()?' t':''}${selDay===d?' sel':''}" data-d="${d}"${fut?' disabled':''}${v?` style="background:rgba(var(--accent-rgb),${a.toFixed(2)});${a>.75?'color:#fff;font-weight:600':''}"`:''} aria-label="${d} число: ${v?fmt(v):'трат нет'}">${d}</button>`;
+  }
+  let dayH='';
+  if(selDay){
+    const di=st.all.filter(i=>new Date(i.date).getDate()===selDay);
+    dayH=`<div class="day dh">${esc(new Date(cur.getFullYear(),cur.getMonth(),selDay).toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'}))}${perDay[selDay]?' · <span class="pv">'+fmt(perDay[selDay])+'</span>':''}</div>`
+      +(di.length?`<div class="group">${di.map(rowHTML).join('')}</div>`:'<div class="group"><div class="empty">В этот день записей нет</div></div>');
+  }
+  h+=`<section class="sec"><div class="sh"><h2>Календарь трат</h2></div><div class="card cal"><div class="cwd">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cgr">${cells}</div>
+    <div class="cleg"><span>меньше</span>${[.16,.4,.62,.84,1].map(a=>`<i style="--a:${a}"></i>`).join('')}<span>больше</span></div></div>${dayH}</section>`;
+  // места: комментарии с самой большой суммой за месяц
+  const pm=new Map();
+  st.m.forEach(i=>{const k=(i.note||'').trim();if(!k)return;const kk=k.toLowerCase(),e=pm.get(kk)||{name:k,sum:0,n:0,cats:{}};e.sum+=i.amount;e.n++;e.cats[i.cat]=(e.cats[i.cat]||0)+1;pm.set(kk,e)});
+  const places=[...pm.values()].sort((a,b)=>b.sum-a.sum).slice(0,6);
+  if(places.length>=2)h+=`<section class="sec"><div class="sh"><h2>Где тратишь</h2></div><div class="group">${places.map((e,i)=>`<button class="cell" data-p="${i}">${catIcon(Object.entries(e.cats).sort((a,b)=>b[1]-a[1])[0][0])}<div class="body"><div class="t"><div>${esc(e.name)}</div><div class="m">${e.n} ${plural(e.n)}</div></div><div class="v num">${fmt(e.sum)}</div></div></button>`).join('')}</div><div class="note-p">Нажми на место, чтобы увидеть все траты в истории.</div></section>`;
+  box.innerHTML=h;
+  box.querySelectorAll('.mcol').forEach(b=>b.onclick=()=>{cur=ms[+b.dataset.m].d;selDay=null;render()});
+  $('mcap').onclick=openWheel;
+  box.querySelectorAll('.cd[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;selDay=selDay===d?null:d;renderStats()});
+  box.querySelectorAll('[data-bud]').forEach(b=>b.onclick=editBudget);
+  box.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>openCat(b.dataset.lc));
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{q=places[+b.dataset.p].name;$('search').value=q;F={cat:'',wal:'',per:''};setView('history')});
+  bindRows(box);
 }
 
 
@@ -545,7 +1290,7 @@ function renderChips(){
   $('chips').innerHTML=list.map(c=>`<button class="gcat${c===selCat?' on':''}" data-c="${esc(c)}">${catIcon(c)}<span>${esc(c)}</span></button>`).join('')
     +`<button class="gcat plus" id="addCat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Своя</span></button>`;
   $('chips').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{selCat=b.dataset.c;renderChips()});
-  $('addCat').onclick=newCat;
+  $('addCat').onclick=()=>openCat();
 }
 
 /* Сумма и цифровая клавиатура */
@@ -577,92 +1322,219 @@ function updateHint(){
   const h=$('amtHint'),v=amtValue(),w=selW&&wallets.find(x=>x.id===selW);
   h.className='hint';
   if(!w){h.textContent='';return}
-  if(!(v>0)){h.textContent=`Сейчас в «${w.name}»: ${fmt(w.balance)}`;return}
+  if(!(v>0)){h.innerHTML=pvx(`Сейчас в «${w.name}»: ${fmt(w.balance)}`);return}
   // при правке старая сумма сначала возвращается в тот же кошелёк
   const back=editId&&(items.find(i=>i.id===editId)||{}).wallet===w.id?items.find(i=>i.id===editId).amount:0;
   const left=w.balance+back-v;
-  h.textContent=left<0?`В «${w.name}» не хватит ${fmt(-left)}`:`В «${w.name}» останется ${fmt(left)}`;
+  h.innerHTML=pvx(left<0?`В «${w.name}» не хватит ${fmt(-left)}`:`В «${w.name}» останется ${fmt(left)}`);
   if(left<0)h.className='hint neg';
 }
 
-/* Шторка: новая трата или правка */
-function openSheet(item){
+/* Шторка: новая трата, правка или регулярный платёж */
+let recMode=0,recId=null,recDay=1; // recMode: 0 — обычная трата, 1 — новый регулярный платёж, 2 — правка платежа
+function openSheet(item,rec){
+  recMode=rec===undefined?0:rec===null?1:2;recId=rec?rec.id:null;
+  const src=rec||item;
   editId=item?item.id:null;
-  $('sTitle').textContent=item?'Трата':'Новая трата';
-  $('addBtn').textContent=item?'Сохранить':'Добавить трату';
-  $('delBtn').hidden=!item;
-  amtStr=item?String(item.amount).replace('.',','):'';
-  $('note').value=item?(item.note||''):'';
-  if(item){selCat=item.cat;selW=item.wallet||''}
-  if(selW&&!wallets.find(w=>w.id===selW))selW=wallets.length&&!item?wallets[0].id:'';
+  $('sTitle').textContent=recMode?'Регулярный платёж':item?'Трата':'Новая трата';
+  $('addBtn').textContent=recMode?(rec?'Сохранить':'Добавить платёж'):item?'Сохранить':'Добавить трату';
+  $('delBtn').hidden=recMode?!rec:!item;
+  $('delBtn').textContent=recMode?'Удалить платёж':'Удалить трату';
+  $('recBlock').hidden=!recMode;
+  recDay=rec?rec.day:new Date().getDate();paintRecDay();
+  amtStr=src?String(src.amount).replace('.',','):'';
+  $('note').value=src?(src.note||''):'';
+  if(src){selCat=src.cat;selW=src.wallet||''}
+  if(selW&&!wallets.find(w=>w.id===selW))selW=wallets.length&&!src?wallets[0].id:'';
   renderChips();renderWChips();paintAmt();
   $('sheetOv').classList.add('open');
+  centerChip();
+}
+function centerChip(){
   const on=$('chips').querySelector('.on');
   if(on)$('chips').scrollLeft=on.offsetLeft-($('chips').clientWidth-on.offsetWidth)/2;
 }
-function closeSheet(){$('sheetOv').classList.remove('open');$('note').blur()}
+function closeSheet(){$('sheetOv').classList.remove('open');$('note').blur();$('sugg').hidden=true}
+// Регулярные платежи: день месяца и ближайшая дата
+function nextDue(r){
+  let y,m;
+  if(r.last){[y,m]=r.last.split('-').map(Number);m++}
+  else{const n=new Date();y=n.getFullYear();m=n.getMonth()+(r.day<=n.getDate()?1:0)}
+  const f=new Date(y,m,1);
+  return new Date(f.getFullYear(),f.getMonth(),Math.min(r.day,monthDays(f)));
+}
+function paintRecDay(){
+  $('recDayT').textContent=`${recDay}-го числа`;
+  const r=recMode===2?recs.find(x=>x.id===recId):null;
+  const nx=nextDue({day:recDay,last:r?r.last:null}).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  $('recHint').textContent=(recDay>28?'В коротких месяцах платёж пройдёт в последний день. ':'')+(recMode===2?'Следующий платёж: ':'Первый платёж: ')+nx;
+}
+$('recMinus').onclick=()=>{recDay=recDay<=1?31:recDay-1;paintRecDay()};
+$('recPlus').onclick=()=>{recDay=recDay>=31?1:recDay+1;paintRecDay()};
+// За каждый наступивший день, которого ещё нет в истории, появляется трата. Если не заходил долго, догоняем (не больше года).
+function applyRecurring(){
+  const now=new Date(),made=[];
+  recs.forEach(r=>{
+    let [y,m]=(r.last||'').split('-').map(Number);
+    if(isNaN(y)||isNaN(m)){y=now.getFullYear();m=now.getMonth()-1}
+    const floor=new Date(now.getFullYear(),now.getMonth()-12,1);
+    if(new Date(y,m,1)<floor){y=floor.getFullYear();m=floor.getMonth()}
+    for(let g=0;g<14;g++){
+      const f=new Date(y,m+1,1),due=new Date(f.getFullYear(),f.getMonth(),Math.min(r.day,monthDays(f)));
+      if(due>now)break;
+      const when=Math.min(new Date(due.getFullYear(),due.getMonth(),due.getDate(),12).getTime(),now.getTime());
+      const it={id:newId(),amount:r.amount,cat:r.cat,note:r.note||'',date:when,wallet:r.wallet||'',rec:r.id};
+      addItem(it);made.push(it);
+      y=f.getFullYear();m=f.getMonth();r.last=y+'-'+m;
+    }
+  });
+  if(!made.length)return 0;
+  saveRecs();render();
+  toast(made.length===1?`Добавлен платёж: ${made[0].note||made[0].cat} ${fmt(made[0].amount)}`:`Добавлено регулярных платежей: ${made.length}`);
+  return made.length;
+}
 $('sCancel').onclick=closeSheet;
 $('sheetOv').onclick=e=>{if(e.target===$('sheetOv'))closeSheet()};
 $('addBtn').onclick=()=>{
   const v=amtValue();if(!(v>0))return;
-  const w=selW&&wallets.find(x=>x.id===selW);
-  if(editId){
-    const it=items.find(i=>i.id===editId);
-    const ow=it.wallet&&wallets.find(x=>x.id===it.wallet);
-    if(ow)ow.balance+=it.amount; // вернуть старую сумму
-    it.amount=v;it.cat=selCat||'Другое';it.note=$('note').value.trim();it.wallet=w?w.id:'';
-    if(w)w.balance-=v;
-  }else{
-    const now=new Date();
-    if(w)w.balance-=v; // трата минусуется из кошелька
-    items.push({id:newId(),amount:v,cat:selCat||'Другое',note:$('note').value.trim(),date:now.getTime(),wallet:w?w.id:''});
-    cur=new Date(now.getFullYear(),now.getMonth(),1);
+  const w=selW&&wById(selW);
+  if(recMode){
+    const r={id:recId||newId(),amount:v,cat:selCat||'Другое',note:$('note').value.trim(),wallet:w?w.id:'',day:recDay,last:null};
+    if(recMode===2){const o=recs.find(x=>x.id===recId);if(!o)return;r.last=o.last;recs=recs.map(x=>x.id===recId?r:x)}
+    else{ // если день этого месяца уже прошёл, считаем, что платёж за него внесён вручную
+      const n=new Date(),pm=new Date(n.getFullYear(),n.getMonth()-(recDay<=n.getDate()?0:1),1);
+      r.last=pm.getFullYear()+'-'+pm.getMonth();recs.push(r);
+    }
+    saveRecs();closeSheet();render();return;
   }
-  save('traty_wallets',wallets);save('traty_items',items);closeSheet();render();
+  let note='';
+  if(editId){
+    const it=items.find(i=>i.id===editId);if(!it)return;
+    applyItem(it,-1); // вернуть старую сумму в кошелёк
+    it.amount=v;it.cat=selCat||'Другое';it.note=$('note').value.trim();it.wallet=w?w.id:'';
+    applyItem(it,1);saveAll();
+  }else{
+    const now=new Date(),cat=selCat||'Другое';
+    cur=new Date(now.getFullYear(),now.getMonth(),1);
+    addItem({id:newId(),amount:v,cat,note:$('note').value.trim(),date:now.getTime(),wallet:w?w.id:''}); // трата минусуется из кошелька
+    note=limitNote(cat,v);
+  }
+  closeSheet();render();
+  if(note)toast(note);
 };
 $('delBtn').onclick=async()=>{
+  if(recMode){
+    const r=recs.find(x=>x.id===recId);if(!r)return;
+    if(!await dlg({title:`Удалить платёж «${r.note||r.cat}»?`,text:'Уже добавленные траты останутся в истории.',ok:'Удалить',danger:true}))return;
+    recs=recs.filter(x=>x.id!==r.id);saveRecs();closeSheet();render();return;
+  }
   const it=items.find(i=>i.id===editId);if(!it)return;
-  const w=it.wallet&&wallets.find(x=>x.id===it.wallet);
+  const w=wById(it.wallet);
   if(!await dlg({title:`Удалить трату ${fmt(it.amount)}?`,text:w?`Деньги вернутся в «${w.name}».`:it.cat,ok:'Удалить',danger:true}))return;
-  if(w){w.balance+=it.amount;save('traty_wallets',wallets)}
-  items=items.filter(i=>i.id!==it.id);save('traty_items',items);closeSheet();render();
+  dropItem(it);closeSheet();render();
+};
+$('addRec').onclick=()=>openSheet(null,null);
+// Подсказки комментария: прошлые комментарии по частоте; выбор подставляет и самую частую категорию
+const noteMap=()=>{const m=new Map();items.forEach(i=>{const k=isExp(i)&&(i.note||'').trim();if(!k)return;const e=m.get(k)||{n:0,t:0,cats:{}};e.n++;e.t=Math.max(e.t,i.date);e.cats[i.cat]=(e.cats[i.cat]||0)+1;m.set(k,e)});return m};
+let suggList=[],suggTimer=0;
+function paintSugg(){
+  clearTimeout(suggTimer);
+  const v=$('note').value.trim().toLowerCase();
+  suggList=[...noteMap().entries()].filter(([k])=>{const l=k.toLowerCase();return l!==v&&(!v||l.startsWith(v)||l.split(/\s+/).some(w=>w.startsWith(v)))})
+    .sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t).slice(0,8);
+  $('sugg').hidden=!suggList.length;
+  $('sugg').innerHTML=suggList.map(([k],i)=>`<button class="sg" data-i="${i}">${esc(k)}</button>`).join('');
+}
+$('note').addEventListener('focus',paintSugg);
+$('note').addEventListener('input',paintSugg);
+$('note').addEventListener('blur',()=>{clearTimeout(suggTimer);suggTimer=setTimeout(()=>{$('sugg').hidden=true},250)});
+$('sugg').onclick=e=>{
+  const b=e.target.closest('[data-i]');if(!b||!suggList[+b.dataset.i])return;
+  const [k,st]=suggList[+b.dataset.i];
+  $('note').value=k;$('sugg').hidden=true;
+  if(!editId&&recMode!==2){
+    const best=Object.entries(st.cats).sort((a,b)=>b[1]-a[1])[0][0];
+    if(cats.includes(best)&&best!==selCat){selCat=best;renderChips();centerChip()}
+  }
 };
 
-/* Кошелёк: пополнить или изменить общую сумму */
-let kId=null,kMode='add',kStr='';
-const r2=x=>Math.round(x*100)/100;
+/* Кошелёк: пополнить, перевести или изменить общую сумму */
+let kId=null,kMode='add',kStr='',kTo='';
 const kPress=k=>{kStr=nextAmt(kStr,k);paintWallet()};
 function openWallet(id){
-  if(!wallets.find(w=>w.id===id))return;
-  kId=id;kMode='add';kStr='';
+  if(!wById(id))return;
+  kId=id;kMode='add';kStr='';kTo='';$('kNote').value='';$('kInc').checked=false;
   paintWallet();
   $('walletOv').classList.add('open');
 }
-function closeWallet(){$('walletOv').classList.remove('open')}
-function paintWallet(){
-  const w=wallets.find(x=>x.id===kId);if(!w)return;
-  const v=num(kStr)||0,has=kStr!=='',add=kMode==='add';
-  $('kTitle').textContent=w.name;
-  document.querySelectorAll('#kSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===kMode));
-  $('kNow').textContent=`Сейчас в кошельке: ${fmt(w.balance)}`;
-  const el=$('kDisp');el.className='amt num'+(has?'':' zero');
-  el.innerHTML=esc(has?(add?'+':'')+fmtAmt(kStr):(add?'+0':fmtAmt(String(Math.round(w.balance)).replace('-',''))))+'<small>₽</small>';
-  let hint='';
-  if(add)hint=v>0?`Станет ${fmt(r2(w.balance+v))}`:'Сколько денег ты добавляешь?';
-  else hint=has?`${v>=w.balance?'+':'−'}${fmt(Math.abs(v-w.balance))} к текущей сумме`:'Введи новую общую сумму';
-  $('kHint').textContent=hint;
-  $('kSave').textContent=add?'Пополнить':'Сохранить';
-  $('kSave').disabled=add?!(v>0):!has;
+function closeWallet(){$('walletOv').classList.remove('open');$('kNote').blur()}
+// Куда переводить: плитки остальных кошельков, как в шторке траты
+function renderKTo(){
+  const others=wallets.filter(w=>w.id!==kId),box=$('kTo');
+  if(!others.some(w=>w.id===kTo))kTo=others.length?others[0].id:'';
+  if(!others.length){box.innerHTML='<div class="empty" style="flex:1">Чтобы переводить деньги, добавь второй кошелёк</div>';return}
+  const sl=box.scrollLeft;
+  box.innerHTML=others.map(w=>{
+    const on=w.id===kTo,[a,b]=wPal(w);
+    return `<button class="wt${on?' on':''}" data-s="${w.id}" role="radio" aria-checked="${on}" style="--wc:${b}${on?`;background:linear-gradient(135deg,${a},${b})`:''}">`
+      +`<span class="wtn">${esc(w.name)}</span><span class="wtb num">${fmt(w.balance)}</span>${on?CHECK:''}</button>`;
+  }).join('');
+  box.scrollLeft=sl;
+  box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{kTo=b.dataset.s;renderKTo();paintWallet()});
 }
-$('kSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(b){kMode=b.dataset.m;kStr='';paintWallet()}};
+function paintWallet(){
+  const w=wById(kId);if(!w)return;
+  const v=num(kStr)||0,has=kStr!=='',add=kMode==='add',tr=kMode==='tr';
+  const to=tr?wById(kTo):null;
+  $('kTitle').textContent=w.name;
+  $('kSeg').dataset.m=kMode;
+  document.querySelectorAll('#kSeg button').forEach(b=>{const on=b.dataset.m===kMode;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on))});
+  $('kNote').hidden=!add;$('kNoteBox').hidden=!add;
+  $('kInfo').hidden=kMode!=='set';$('kInfoBox').hidden=kMode!=='set';
+  $('kToBox').hidden=!tr;
+  $('kNow').innerHTML=pvx(`Сейчас в кошельке: ${fmt(w.balance)}`+(w.goal>0?` · цель ${fmt(w.goal)}`:''));
+  const el=$('kDisp');el.className='amt num'+(has?'':' zero');
+  el.innerHTML=esc(has?(add?'+':'')+fmtAmt(kStr):(add?'+0':tr?'0':fmtAmt(String(Math.round(w.balance)).replace('-',''))))+'<small>₽</small>';
+  let hint='',neg=false;
+  if(add)hint=v>0?`Станет ${fmt(r2(w.balance+v))}`+($('kInc').checked?' · учтётся как доход':''):'Сколько денег ты добавляешь?';
+  else if(tr){
+    if(!to)hint='Нужен второй кошелёк';
+    else if(!(v>0))hint='Сколько перевести?';
+    else{const left=r2(w.balance-v);neg=left<0;hint=neg?`В «${w.name}» не хватит ${fmt(-left)}`:`«${w.name}» станет ${fmt(left)}, «${to.name}» — ${fmt(r2(to.balance+v))}`}
+  }else hint=has?`${v>=w.balance?'+':'−'}${fmt(Math.abs(v-w.balance))} к текущей сумме`:'Введи новую общую сумму';
+  $('kHint').innerHTML=pvx(hint);$('kHint').className='hint'+(neg?' neg':'');
+  $('kSave').textContent=add?'Пополнить':tr?'Перевести':'Сохранить';
+  $('kSave').disabled=add?!(v>0):tr?!(v>0&&to):!has;
+}
+$('kSeg').onclick=e=>{const b=e.target.closest('button[data-m]');if(b){kMode=b.dataset.m;kStr='';if(kMode==='tr')renderKTo();paintWallet()}};
+$('kInc').onchange=paintWallet;
+$('kNote').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('kNote').blur()}};
 $('kCancel').onclick=closeWallet;
 $('walletOv').onclick=e=>{if(e.target===$('walletOv'))closeWallet()};
+// Цель кошелька: на карточке появляется полоска «накоплено из цели»
+$('kGoal').onclick=async()=>{
+  const w=wById(kId);if(!w)return;
+  const r=await dlg({title:`Цель для «${w.name}»`,text:'Сколько хочешь накопить? На карточке кошелька появится полоска прогресса.',fields:[{label:'Сумма цели',ph:'0 ₽',num:true,val:w.goal>0?w.goal:''}],ok:'Сохранить',extra:w.goal>0?'Убрать цель':null});
+  if(r===null)return;
+  if(r==='extra')delete w.goal;
+  else{const n=num(r[0]);if(!(n>0))return info('Введи сумму больше нуля');w.goal=r2(n)}
+  saveAll();paintWallet();render();
+};
 $('kSave').onclick=()=>{
-  const w=wallets.find(x=>x.id===kId);if(!w)return;
-  const v=num(kStr)||0;
-  if(kMode==='add'){if(!(v>0))return;w.balance=r2(w.balance+v)}
-  else{if(kStr==='')return;w.balance=r2(v)}
-  save('traty_wallets',wallets);closeWallet();render();
+  const w=wById(kId);if(!w)return;
+  const v=num(kStr)||0,now=new Date();
+  if(kMode==='add'){
+    if(!(v>0))return;
+    // пополнение попадает в историю со знаком «+», но не считается тратой; с отметкой «Доход» оно идёт в баланс месяца
+    const it={id:newId(),kind:'in',amount:r2(v),cat:'Пополнение',note:$('kNote').value.trim(),date:now.getTime(),wallet:w.id};
+    if($('kInc').checked)it.inc=true;
+    addItem(it);
+  }else if(kMode==='tr'){
+    const to=wById(kTo);if(!(v>0)||!to)return;
+    addItem({id:newId(),kind:'tr',amount:r2(v),cat:'Перевод',note:'',date:now.getTime(),from:w.id,to:to.id,fn:w.name,tn:to.name});
+  }else{if(kStr==='')return;w.balance=r2(v);saveAll()}
+  if(kMode!=='set')cur=new Date(now.getFullYear(),now.getMonth(),1);
+  closeWallet();render();
 };
 $('kDel').onclick=async()=>{
   const w=wallets.find(x=>x.id===kId);if(!w)return;
@@ -672,11 +1544,76 @@ $('kDel').onclick=async()=>{
   closeWallet();render();
 };
 
+/* Категория: название, цвет и значок (создание и правка) */
+let cOld=null,cIcon='',cColor=COLORS[0];
+const normName=s=>s.trim().toLowerCase();
+const freeColor=()=>COLORS.find(c=>!cats.some(x=>catColor(x)===c))||COLORS[cats.length%COLORS.length];
+const catDup=n=>!!n&&cats.some(x=>x!==cOld&&normName(x)===normName(n));
+function openCat(name){
+  cOld=name===undefined?null:name;
+  const edit=cOld!==null;
+  $('cTitle').textContent=edit?'Категория':'Новая категория';
+  $('cSave').textContent=edit?'Сохранить':'Добавить';
+  $('cDel').hidden=!edit;
+  $('cName').value=edit?cOld:'';
+  cIcon=edit?catIconId(cOld):'tag';
+  cColor=edit?catColor(cOld):freeColor();
+  const lm=edit?(metaOf(cOld)||{}).limit:0;$('cLimit').value=lm>0?lm:'';
+  buildCat();
+  $('cBody').scrollTop=0;
+  $('catOv').classList.add('open');
+}
+function closeCat(){$('catOv').classList.remove('open');$('cName').blur();$('cLimit').blur()}
+function buildCat(){
+  $('cColors').innerHTML=COLORS.map(c=>`<button class="sw${c===cColor?' on':''}" data-c="${c}" style="--c:${c}" role="radio" aria-checked="${c===cColor}" aria-label="Цвет ${c}"><i style="background:${c}"></i></button>`).join('');
+  $('cIcons').innerHTML=`<button class="ib${cIcon===''?' on':''}" id="cLetter" data-i="" role="radio" aria-checked="${cIcon===''}" aria-label="Первая буква названия"></button>`
+    +ICONS.map(([id,ru,p])=>`<button class="ib${id===cIcon?' on':''}" data-i="${id}" role="radio" aria-checked="${id===cIcon}" aria-label="${ru}">${svgI(p)}</button>`).join('');
+  paintCat();
+}
+function paintCat(){
+  const nm=$('cName').value.trim(),dup=catDup(nm);
+  $('cPrev').innerHTML=tileHTML(cIcon,cColor,nm);
+  $('cIcons').style.setProperty('--c',cColor);
+  $('cLetter').textContent=nm?nm.charAt(0).toUpperCase():'Аа';
+  $('cHint').textContent=dup?'Такая категория уже есть':'';
+  $('cSave').disabled=!nm||dup;
+}
+const pick=(box,attr,val)=>box.querySelectorAll('button').forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on))});
+$('cColors').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cColor=b.dataset.c;pick($('cColors'),'c',cColor);paintCat()};
+$('cIcons').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;cIcon=b.dataset.i;pick($('cIcons'),'i',cIcon);paintCat()};
+$('cName').oninput=paintCat;
+$('cLimit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('cLimit').blur()}};
+$('cName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('cName').blur()}};
+$('cCancel').onclick=closeCat;
+$('catOv').onclick=e=>{if(e.target===$('catOv'))closeCat()};
+$('cSave').onclick=()=>{
+  const n=$('cName').value.trim();if(!n||catDup(n))return;
+  if(cOld===null){cats.push(n);selCat=n}
+  else if(n!==cOld){ // переименование: старые траты переезжают в новое название
+    cats=cats.map(x=>x===cOld?n:x);
+    items.forEach(i=>{if(isExp(i)&&i.cat===cOld)i.cat=n});
+    delete catmeta[cOld];
+    if(selCat===cOld)selCat=n;
+    save('traty_items',items);
+  }
+  catmeta[n]={icon:cIcon,color:cColor};
+  const lim=num($('cLimit').value);if(lim>0)catmeta[n].limit=r2(lim);
+  save('traty_cats',cats);save('traty_catmeta',catmeta);
+  closeCat();render();renderChips();centerChip();
+};
+$('cDel').onclick=async()=>{
+  const c=cOld;if(c===null)return;
+  if(!await dlg({title:`Удалить категорию «${c}»?`,text:'Траты в истории останутся.',ok:'Удалить',danger:true}))return;
+  cats=cats.filter(x=>x!==c);save('traty_cats',cats);
+  if(selCat===c)selCat=cats[0];
+  closeCat();render();renderChips();
+};
+
 /* Навигация */
 $('fab').onclick=()=>openSheet();
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.v));
 $('allBtn').onclick=()=>setView('history');
-$('addCatBtn').onclick=newCat;
+$('addCatBtn').onclick=()=>openCat();
 document.querySelectorAll('.mprev').forEach(b=>b.onclick=()=>shiftMonth(-1));
 document.querySelectorAll('.mnext').forEach(b=>b.onclick=()=>shiftMonth(1));
 $('search').oninput=e=>{q=e.target.value;renderHistory()};
@@ -695,7 +1632,7 @@ function wheelParts({arr,cnt}){
   return [...parts.slice(0,5),{id:REST,name:'Остальное',v:tail.reduce((s,p)=>s+p.v,0),n:tail.reduce((s,p)=>s+p.n,0),cats:tail.length,rest:true}];
 }
 const partColor=p=>p.rest?'var(--muted)':catColor(p.id);
-const partIcon=p=>p.rest?`<span class="ic" style="background:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON['Другое']}</svg></span>`:catIcon(p.id);
+const partIcon=p=>p.rest?`<span class="ic" style="background:var(--muted)">${svgI(ICON_LIB.dots)}</span>`:catIcon(p.id);
 
 function renderWheel(){
   const st=monthStats();
@@ -741,41 +1678,282 @@ $('wsvg').onclick=e=>{const s=e.target.closest('.seg');wheelSelect(s?s.dataset.c
 $('wsvg').onkeydown=e=>{const s=e.target.closest('.seg');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wheelSelect(s.dataset.c)}};
 $('wLegend').onclick=e=>{const b=e.target.closest('[data-c]');if(b)wheelSelect(b.dataset.c)};
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||$('dlg').classList.contains('open'))return;
-  if($('wheelOv').classList.contains('open'))closeWheel();
+  if(e.key!=='Escape'||$('dlg').classList.contains('open')||$('lock').classList.contains('on'))return;
+  if($('pickOv').classList.contains('open')&&pickDone)pickDone();
+  else if($('catOv').classList.contains('open'))closeCat();
+  else if($('wheelOv').classList.contains('open'))closeWheel();
   else if($('walletOv').classList.contains('open'))closeWallet();
   else if($('sheetOv').classList.contains('open'))closeSheet();
 });
 
-/* Резервная копия */
-$('exportBtn').onclick=async()=>{
-  if(DEMO)return info('В демо сохранение отключено. В приложении на телефоне откроется меню «Поделиться».');
-  const data=JSON.stringify({items,cats,wallets},null,1);
-  const name='traty-'+new Date().toISOString().slice(0,10)+'.json';
-  const file=new File([data],name,{type:'application/json'});
+/* Свайп вниз закрывает шторку, как в iOS. Тянуть можно за любое место, если содержимое не прокручено. */
+function swipeToClose(ovId,close){
+  const ov=$(ovId),sheet=ov.querySelector('.sheet');
+  let x0=0,y0=0,dy=0,mode=0,last=[]; // mode: 0 — ждём, 1 — тянем шторку, -1 — это не наш жест
+  const scrolled=t=>{for(let el=t;el&&el!==ov;el=el.parentNode)if(el.scrollTop>0)return true;return false};
+  const snapBack=()=>{sheet.style.transition='';sheet.style.transform='';ov.classList.remove('drag');ov.style.removeProperty('--dim')};
+  sheet.addEventListener('touchstart',e=>{
+    mode=e.touches.length===1&&!scrolled(e.target)?0:-1; // уже прокрутили вниз — это обычная прокрутка
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;dy=0;last=[[Date.now(),y0]];
+  },{passive:true});
+  sheet.addEventListener('touchmove',e=>{
+    if(mode===-1)return;
+    if(e.touches.length!==1){if(mode===1)snapBack();mode=-1;return}
+    const t=e.touches[0],dx=t.clientX-x0;dy=t.clientY-y0;
+    if(mode===0){
+      if(Math.abs(dy)<6&&Math.abs(dx)<6)return;
+      if(dy>0&&dy>Math.abs(dx)*1.3){mode=1;sheet.style.transition='none';ov.classList.add('drag')} // вниз и скорее вертикально
+      else{mode=-1;return} // вбок (карусели) или вверх — не трогаем
+    }
+    e.preventDefault();
+    const y=Math.max(0,dy);
+    sheet.style.transform=`translateY(${y}px)`;
+    ov.style.setProperty('--dim',String(Math.max(0,1-y/sheet.offsetHeight)));
+    last.push([Date.now(),t.clientY]);if(last.length>6)last.shift();
+  },{passive:false});
+  const end=e=>{
+    if(mode!==1){mode=0;return}
+    mode=0;
+    const y=Math.max(0,dy),a=last[0],b=last[last.length-1];
+    const v=b[0]>a[0]&&Date.now()-b[0]<80?(b[1]-a[1])/(b[0]-a[0]):0; // скорость, px/мс (если палец остановился перед отпусканием — 0)
+    const go=e.type!=='touchcancel'&&(y>Math.min(140,sheet.offsetHeight*.3)||(v>.5&&y>30)); // далеко утянул или резко смахнул
+    sheet.style.transition='';sheet.style.transform='';ov.classList.remove('drag');
+    if(go){close();setTimeout(()=>ov.style.removeProperty('--dim'),450)}
+    else ov.style.removeProperty('--dim'); // не дотянул: шторка возвращается на место
+  };
+  sheet.addEventListener('touchend',end);sheet.addEventListener('touchcancel',end);
+}
+swipeToClose('wheelOv',closeWheel);swipeToClose('sheetOv',closeSheet);swipeToClose('walletOv',closeWallet);swipeToClose('catOv',closeCat);swipeToClose('pickOv',()=>pickDone&&pickDone());
+
+/* Резервная копия: файл для восстановления (JSON) и таблица (CSV) */
+const DAYMS=864e5;
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+function agoText(ts){
+  const d=Math.floor((Date.now()-ts)/DAYMS);
+  if(d<1)return 'сегодня';
+  if(d===1)return 'вчера';
+  if(d<7)return d+(d<5?' дня':' дней')+' назад';
+  if(d<30){const w=Math.floor(d/7);return w===1?'неделю назад':w+' недели назад'}
+  if(d<365){const m=Math.floor(d/30);return m===1?'месяц назад':m<5?m+' месяца назад':m+' месяцев назад'}
+  return 'больше года назад';
+}
+// Напоминаем, если записей уже набралось, а копии не было больше двух недель. «Позже» откладывает на неделю.
+function bkDue(){
+  const last=prefs.lastBackup||0,now=Date.now();
+  if(items.length<8)return false;
+  if(prefs.bkSnooze&&now-prefs.bkSnooze<7*DAYMS)return false;
+  return !last||now-last>14*DAYMS;
+}
+function renderBk(){
+  const last=prefs.lastBackup||0,due=bkDue();
+  $('bkBanner').hidden=!due;
+  if(due)$('bkSub').textContent=last?`Последняя копия была ${agoText(last)}. Сохрани файл, чтобы не потерять траты.`:'Копии ещё не было. Сохрани файл, чтобы не потерять траты, если Safari очистит память.';
+  $('bkNote').textContent=(last?`Последняя копия: ${agoText(last)}. `:'Копия ещё не сохранялась. ')+'Траты хранятся только на этом телефоне и работают без интернета. Если удалить данные Safari, они пропадут, поэтому иногда сохраняй копию. Таблицу (CSV) можно открыть в Numbers или Excel, но восстановить из неё данные нельзя.';
+}
+// Отдаёт файл в меню «Поделиться» (на iPhone: «Сохранить в Файлы»). true — файл передан, false — человек закрыл меню.
+async function shareFile(file){
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.share({files:[file],title:file.name});return true}catch(e){if(e.name==='AbortError')return false}
   }
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
-};
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  return true;
+}
+const DEMO_SAVE='В демо сохранение отключено. В приложении на телефоне откроется меню «Поделиться».';
+async function exportJSON(){
+  if(DEMO)return info(DEMO_SAVE);
+  const data=JSON.stringify({v:2,items,cats,wallets,catMeta:catmeta,rec:recs,budget:prefs.budget>0?prefs.budget:0},null,1);
+  if(await shareFile(new File([data],'traty-'+ymd(new Date())+'.json',{type:'application/json'}))){
+    prefs.lastBackup=Date.now();delete prefs.bkSnooze;savePrefs();renderBk();
+  }
+}
+const csvCell=v=>{let t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[;"\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+function csvText(){
+  const rows=[['Дата','Тип','Категория','Сумма','Кошелёк','Комментарий']];
+  [...items].sort((a,b)=>a.date-b.date).forEach(i=>{
+    const d=new Date(i.date),w=wById(i.wallet);
+    rows.push([ymd(d)+' '+p2(d.getHours())+':'+p2(d.getMinutes()),
+      isTr(i)?'Перевод':isIn(i)?(i.inc?'Доход':'Пополнение'):'Трата',
+      i.cat,String(i.amount).replace('.',','),
+      isTr(i)?(i.fn||'')+' → '+(i.tn||''):(w?w.name:''),i.note||'']);
+  });
+  return '﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'; // BOM и «;» — так таблицы на русском открывают файл правильно
+}
+async function exportCSV(){
+  if(DEMO)return info(DEMO_SAVE);
+  await shareFile(new File([csvText()],'traty-'+ymd(new Date())+'.csv',{type:'text/csv'}));
+}
+$('exportBtn').onclick=exportJSON;$('bkSave').onclick=exportJSON;$('csvBtn').onclick=exportCSV;
+$('bkLater').onclick=()=>{prefs.bkSnooze=Date.now();savePrefs();renderBk();toast('Напомню через неделю')};
 $('importBtn').onclick=()=>$('fileIn').click();
 $('fileIn').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=async()=>{
-    let d;
-    try{d=JSON.parse(r.result);if(!Array.isArray(d.items))throw 0}catch(x){return info('Этот файл не подходит. Нужна копия, сохранённая в этом приложении.')}
-    if(!await dlg({title:`Восстановить ${d.items.length} ${plural(d.items.length)}?`,text:'Текущие данные будут заменены.',ok:'Восстановить'}))return;
-    items=d.items;if(Array.isArray(d.cats)&&d.cats.length)cats=d.cats;
-    if(Array.isArray(d.wallets))wallets=d.wallets;
-    save('traty_items',items);save('traty_cats',cats);save('traty_wallets',wallets);
+    let d,its;
+    try{
+      d=JSON.parse(r.result);
+      its=d.items.filter(i=>i&&typeof i==='object'&&Number.isFinite(i.amount)&&Number.isFinite(i.date));
+    }catch(x){return info('Этот файл не подходит. Нужна копия, сохранённая в этом приложении.')}
+    if(!await dlg({title:`Восстановить ${its.length} ${pluralR(its.length)}?`,text:'Текущие данные будут заменены.',ok:'Восстановить'}))return;
+    items=its;
+    const okCats=Array.isArray(d.cats)?d.cats.filter(c=>typeof c==='string'&&c):[];
+    if(okCats.length)cats=okCats;
+    if(Array.isArray(d.wallets))wallets=d.wallets.filter(w=>w&&typeof w.id==='string'&&typeof w.name==='string'&&Number.isFinite(w.balance));
+    catmeta=d.catMeta&&typeof d.catMeta==='object'&&!Array.isArray(d.catMeta)?d.catMeta:{};
+    if(Array.isArray(d.rec)){recs=d.rec.filter(x=>x&&typeof x==='object'&&x.id&&Number.isFinite(x.amount)&&x.day>=1&&x.day<=31);saveRecs()}
+    if('budget' in d){if(d.budget>0)prefs.budget=d.budget;else delete prefs.budget} // в старых копиях бюджета нет — тогда свой остаётся
+    prefs.lastBackup=Date.now();delete prefs.bkSnooze;savePrefs(); // только что восстановили из файла: данные в нём уже есть
+    save('traty_items',items);save('traty_cats',cats);save('traty_wallets',wallets);save('traty_catmeta',catmeta);
     selCat=cats[0];selW=wallets.length?wallets[0].id:'';render();
   };
   r.readAsText(f);e.target.value='';
 };
 
+/* Скрыть суммы: кнопка-глаз вверху и переключатель в «Ещё» */
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+const EYE_OFF=EYE.replace('</svg>','<path d="M4 4l16 16"/></svg>');
+function paintPriv(){
+  const on=!!prefs.priv;
+  document.documentElement.classList.toggle('priv',on);
+  document.querySelectorAll('.eye').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Показать суммы':'Скрыть суммы');b.innerHTML=on?EYE_OFF:EYE});
+  $('privTg').checked=on;
+}
+function setPriv(on){if(on)prefs.priv=1;else delete prefs.priv;savePrefs();paintPriv()}
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>setPriv(!prefs.priv));
+$('privTg').onchange=e=>setPriv(e.target.checked);
+
+/* Код при входе: 4 цифры. Хранится только хэш с солью. Это защита от посторонних глаз, а не шифрование. */
+const cyrb=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const pinHash=(code,salt)=>cyrb(salt+':'+code+':traty');
+const makePin=code=>{const salt=newId();return salt+'.'+pinHash(code,salt)};
+const checkPin=code=>{const p=String(prefs.pin||''),k=p.indexOf('.');return k>0&&p.slice(k+1)===pinHash(code,p.slice(0,k))};
+const LOCK_AFTER=30000; // столько можно побыть в другом приложении, не вводя код заново
+let locking=false,lkHandler=null,lkCancel=null,lkTimer=0;
+const LK_DEL=svgI('<path d="M21 5H9l-6 7 6 7h12a1 1 0 001-1V6a1 1 0 00-1-1zM17 9.5l-5 5M12 9.5l5 5"/>',1.8);
+$('lkK').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="lk-k" data-k="${n}">${n}</button>`).join('')
+  +`<span class="lk-k ghost" aria-hidden="true"></span><button type="button" class="lk-k" data-k="0">0</button><button type="button" class="lk-k" data-k="del" aria-label="Стереть">${LK_DEL}</button>`;
+$('lkK').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&lkHandler)lkHandler(b.dataset.k)});
+$('lkC').onclick=()=>{if(lkCancel)lkCancel()};
+// Запрос кода на весь экран. Вернёт введённый код, а при отмене null. verify: true — принять, строка или false — потрясти и показать ошибку.
+function pinPrompt({title='Куда ушло',sub='',verify=null,cancel=false,forgot=false,lock=false}){
+  return new Promise(res=>{
+    if(locking&&!lock){res(null);return} // пока идёт вход по коду, настройки кода ничего не показывают
+    if(lkCancel)lkCancel(); // на экране уже был другой запрос, закрываем его
+    const L=$('lock'),D=$('lkD'),S=$('lkS'),del=$('lkK').querySelector('[data-k="del"]');
+    let s='',busy=false,closed=false;
+    const say=(t,err)=>{S.textContent=t;S.classList.toggle('err',!!err)};
+    const paint=()=>{[...D.children].forEach((d,n)=>d.classList.toggle('f',n<s.length));del.disabled=!s.length};
+    const end=v=>{
+      if(closed)return;closed=true;
+      document.removeEventListener('keydown',onKey);
+      if(lkHandler===push){lkHandler=null;lkCancel=null}
+      res(v);
+    };
+    const submit=async()=>{
+      let r=verify?verify(s):true;
+      if(r&&typeof r.then==='function')r=await r;
+      if(closed)return;
+      if(r===true){end(s);return}
+      D.classList.remove('shake');void D.offsetWidth;D.classList.add('shake');
+      say(typeof r==='string'?r:'Неверный код',true);
+      setTimeout(()=>{if(closed)return;s='';paint();busy=false;D.classList.remove('shake')},420);
+    };
+    const push=k=>{
+      if(busy||closed)return;
+      if(k==='del'){s=s.slice(0,-1);say(sub);paint();return}
+      if(s.length>=4)return;
+      s+=k;say(sub);paint();
+      if(s.length===4){busy=true;setTimeout(submit,130)}
+    };
+    const onKey=e=>{
+      if(/^\d$/.test(e.key)){e.preventDefault();push(e.key)}
+      else if(e.key==='Backspace'){e.preventDefault();push('del')}
+      else if(e.key==='Escape'&&cancel){e.preventDefault();end(null)}
+    };
+    $('lkT').textContent=title;say(sub);paint();
+    $('lkF').hidden=!forgot;$('lkC').hidden=!cancel;
+    D.classList.remove('shake');
+    lkHandler=push;lkCancel=()=>end(null);
+    document.addEventListener('keydown',onKey);
+    clearTimeout(lkTimer);L.classList.remove('out');L.classList.add('on');
+  });
+}
+function lockHide(){
+  if(locking)return; // идёт вход по коду: экран закроет он сам
+  document.documentElement.classList.remove('locked');
+  const L=$('lock');
+  if(!L.classList.contains('on'))return;
+  L.classList.add('out');
+  clearTimeout(lkTimer);lkTimer=setTimeout(()=>L.classList.remove('on','out'),200);
+}
+async function lockApp(){
+  if(locking||!prefs.pin)return;
+  locking=true;
+  if(curDlg)curDlg(null);
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  document.documentElement.classList.add('locked');
+  let ok=null;
+  while(ok===null&&prefs.pin)ok=await pinPrompt({sub:'Введи код',verify:checkPin,forgot:true,lock:true}); // без верного кода отсюда не выйти
+  locking=false;lockHide();
+  applyRecurring();
+}
+// Забыл код: войти можно только стерев данные. Это единственный способ без сервера.
+async function forgotPin(){
+  const ok=await dlg({title:'Сбросить код?',text:'Чтобы войти без кода, придётся стереть все данные приложения: траты, кошельки, категории и настройки. Если есть резервная копия, потом её можно восстановить.',ok:'Стереть всё',danger:true});
+  if(!ok)return;
+  ['items','cats','wallets','catmeta','prefs','rec'].forEach(n=>{try{localStorage.removeItem(P+'traty_'+n)}catch(e){}});
+  location.reload();
+}
+$('lkF').onclick=forgotPin;
+async function askNewPin(title){ // два раза подряд один и тот же код; «Отмена» на втором шаге возвращает к первому
+  for(;;){
+    const a=await pinPrompt({title,sub:'Придумай 4 цифры',cancel:true});
+    if(a===null)return null;
+    const b=await pinPrompt({title:'Повтори код',sub:'Ещё раз, для проверки',cancel:true,verify:c=>c===a?true:'Коды не совпали'});
+    if(b!==null)return b;
+  }
+}
+async function setupPin(){
+  const c=await askNewPin('Новый код');
+  lockHide();
+  if(c===null)return;
+  prefs.pin=makePin(c);savePrefs();render();toast('Код включён');
+}
+async function changePin(){
+  const old=await pinPrompt({title:'Старый код',sub:'Введи текущий код',verify:checkPin,cancel:true});
+  if(old===null){lockHide();return}
+  const c=await askNewPin('Новый код');
+  lockHide();
+  if(c===null)return;
+  prefs.pin=makePin(c);savePrefs();render();toast('Код изменён');
+}
+async function offPin(){
+  const old=await pinPrompt({title:'Выключить код',sub:'Введи текущий код',verify:checkPin,cancel:true});
+  lockHide();
+  if(old===null)return;
+  delete prefs.pin;savePrefs();render();toast('Код выключен');
+}
+$('pinBtn').onclick=async()=>{
+  if(!prefs.pin)return setupPin();
+  const r=await dlg({title:'Код при входе',text:'Код включён: приложение попросит его при входе.',ok:'Изменить код',extra:'Выключить код'});
+  if(r==='extra')offPin();else if(r===true)changePin();
+};
+
 $('demoNote').hidden=!DEMO;
+paintPriv();
 render();
+if(prefs.pin)lockApp();else applyRecurring();
+// Вернулся в приложение: если не было больше 30 секунд, снова просим код
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  const away=hiddenAt?Date.now()-hiddenAt:0;hiddenAt=0;
+  if(prefs.pin&&away>=LOCK_AFTER)lockApp();
+  else if(!locking)applyRecurring();
+});
 if(!DEMO&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
