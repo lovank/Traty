@@ -1105,9 +1105,9 @@ html[data-look=newyear] h1::after{content:" ❆";color:var(--accent)}
 </div>
 
 <script>
-const DEMO=true;
+const DEMO=window.self!==window.top; // Внутри окна в чате — это превью с примерами, там файл напрямую не сохранить. Верхним окном (свой сайт, файл на телефоне) — всё настоящее: без примеров, с рабочим сохранением.
 const DROID=document.documentElement.classList.contains('droid'); // приложение внутри Android-оболочки (APK)
-const P=DEMO?'demo2_':'';
+const P='demo2_'; // фиксирован навсегда, независимо от DEMO — чтобы уже сохранённые записи никогда не пропали
 const DEF_CATS=['Продукты','Заправка','Кафе','Транспорт','Дом','Здоровье','Одежда','Развлечения','Другое'];
 const COLORS=['#34c759','#ff9500','#a8672a','#007aff','#5856d6','#ff3b30','#af52de','#ee4c9c','#30b0c7','#ffcc00','#8e8e93'];
 const ICONS=[ // значки одного стиля: сетка 24, линия 2, скруглённые концы
@@ -1429,17 +1429,18 @@ function setView(v){
 }
 
 /* Строки трат */
+const timeOf=i=>new Date(i.date).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); // время, когда запись была сделана (хранится в каждой записи с самого начала, здесь просто показываемеё)
 function cellHTML(i){
   const w=i.wallet&&wallets.find(x=>x.id===i.wallet);
-  const meta=[i.rec?'↻ '+(i.note||'регулярный платёж'):i.note,w&&w.name].filter(Boolean).map(esc).join(' · ');
+  const meta=[timeOf(i),i.rec?'↻ '+(i.note||'регулярный платёж'):i.note,w&&w.name].filter(Boolean).map(esc).join(' · ');
   if(isTr(i)){
     const route=[(wById(i.from)||{name:i.fn||'—'}).name,(wById(i.to)||{name:i.tn||'—'}).name].map(esc).join(' → ');
-    return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#5e5ce6">${svgI('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',2.3)}</span><div class="body"><div class="t"><div>Перевод</div><div class="m">${route}</div></div>
+    return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#5e5ce6">${svgI('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',2.3)}</span><div class="body"><div class="t"><div>Перевод</div><div class="m">${esc(timeOf(i))} · ${route}</div></div>
     <div class="v num">${fmt(i.amount)}</div></div></button>`;
   }
-  if(isIn(i))return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#34c759">${svgI('<path d="M12 5v14M5 12h14"/>',2.6)}</span><div class="body"><div class="t"><div>${i.inc?'Доход':'Пополнение'}</div>${meta?`<div class="m">${meta}</div>`:''}</div>
+  if(isIn(i))return `<button class="cell" data-id="${i.id}"><span class="ic" style="background:#34c759">${svgI('<path d="M12 5v14M5 12h14"/>',2.6)}</span><div class="body"><div class="t"><div>${i.inc?'Доход':'Пополнение'}</div><div class="m">${meta}</div></div>
     <div class="v num pos">+${fmt(i.amount)}</div></div></button>`;
-  return `<button class="cell" data-id="${i.id}">${catIcon(i.cat)}<div class="body"><div class="t"><div>${esc(i.cat)}</div>${meta?`<div class="m">${meta}</div>`:''}</div>
+  return `<button class="cell" data-id="${i.id}">${catIcon(i.cat)}<div class="body"><div class="t"><div>${esc(i.cat)}</div><div class="m">${meta}</div></div>
     <div class="v num">−${fmt(i.amount)}</div></div></button>`;
 }
 const SW_REP=`<div class="swa rep">${svgI('<path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/>')}<span>Повторить</span></div>`;
@@ -2050,7 +2051,7 @@ $('addRec').onclick=()=>openSheet(null,null);
 // Подсказки комментария: прошлые комментарии по частоте; выбор подставляет и самую частую категорию
 const noteMap=()=>{const m=new Map();items.forEach(i=>{const k=isExp(i)&&(i.note||'').trim();if(!k)return;const e=m.get(k)||{n:0,t:0,cats:{}};e.n++;e.t=Math.max(e.t,i.date);e.cats[i.cat]=(e.cats[i.cat]||0)+1;m.set(k,e)});return m};
 // Подсказки для пополнений: прошлые комментарии по частоте, с долей «Доход» и обычной суммой — чтобы ставить галочку и сумму автоматически
-const incNoteMap=()=>{const m=new Map();items.forEach(i=>{const k=isIn(i)&&(i.note||'').trim();if(!k)return;const e=m.get(k)||{n:0,t:0,inc:0,amt:{}};e.n++;e.t=Math.max(e.t,i.date);if(i.inc)e.inc++;e.amt[i.amount]=(e.amt[i.amount]||0)+1;m.set(k,e)});return m};
+const incNoteMap=()=>{const m=new Map();items.forEach(i=>{const k=isIn(i)&&(i.note||'').trim();if(!k)return;const e=m.get(k)||{n:0,t:0,inc:0};e.n++;e.t=Math.max(e.t,i.date);if(i.inc)e.inc++;m.set(k,e)});return m};
 let kSuggList=[],kSuggTimer=0;
 function paintKSugg(){
   clearTimeout(kSuggTimer);
@@ -2065,9 +2066,7 @@ $('kSugg').onclick=e=>{
   const b=e.target.closest('[data-i]');if(!b||!kSuggList[+b.dataset.i])return;
   const [k,st]=kSuggList[+b.dataset.i];
   $('kNote').value=k;$('kSugg').hidden=true;
-  $('kInc').checked=st.inc>st.n/2; // раньше чаще отмечали «Доход» для этой подписи — ставим так же
-  const bestAmt=+Object.entries(st.amt).sort((a,b)=>b[1]-a[1])[0][0];
-  if(bestAmt>0&&st.n>=2)kStr=String(bestAmt); // сумма повторяется — подставляем её, останется только проверить и нажать «Пополнить»
+  $('kInc').checked=st.inc>st.n/2; // раньше чаще отмечали «Доход» для этой подписи — ставим так же; сумму не трогаем — она вводится отдельно
   paintWallet();
 };
 let suggList=[],suggTimer=0;
