@@ -128,6 +128,30 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .wcard.add{background:var(--card);color:var(--accent);align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:500;box-shadow:none}
 .wcard.add::after{display:none}
 .wcard.add svg{width:24px;height:24px}
+#nySnowman{display:none;position:fixed;left:10px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:52px;height:68px;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+html[data-look=newyear] #nySnowman{display:block;animation:nyBob 4.6s ease-in-out infinite}
+@keyframes nyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){html[data-look=newyear] #nySnowman{animation:none}}
+#nySnow{display:none;position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+html[data-look=newyear] #nySnow{display:block}
+#nySnow span{position:absolute;top:-8%;color:var(--ny-flake);animation:nyFall linear infinite}
+@keyframes nyFall{to{transform:translateY(116vh) translateX(22px) rotate(70deg);opacity:.25}}
+#nySnow span:nth-child(1){left:3%;font-size:13px;animation-duration:12s;animation-delay:-1s}
+#nySnow span:nth-child(2){left:11%;font-size:17px;animation-duration:9s;animation-delay:-6s}
+#nySnow span:nth-child(3){left:19%;font-size:11px;animation-duration:14s;animation-delay:-3s}
+#nySnow span:nth-child(4){left:29%;font-size:15px;animation-duration:10s;animation-delay:-8s}
+#nySnow span:nth-child(5){left:39%;font-size:12px;animation-duration:13s;animation-delay:-2s}
+#nySnow span:nth-child(6){left:49%;font-size:18px;animation-duration:8.5s;animation-delay:-5s}
+#nySnow span:nth-child(7){left:59%;font-size:11px;animation-duration:12.5s;animation-delay:-9s}
+#nySnow span:nth-child(8){left:69%;font-size:16px;animation-duration:9.5s;animation-delay:-1.5s}
+#nySnow span:nth-child(9){left:78%;font-size:13px;animation-duration:11s;animation-delay:-7s}
+#nySnow span:nth-child(10){left:87%;font-size:17px;animation-duration:10.5s;animation-delay:-4s}
+#nySnow span:nth-child(11){left:94%;font-size:12px;animation-duration:13.5s;animation-delay:-10s}
+#nySnow span:nth-child(12){left:6%;font-size:15px;animation-duration:15s;animation-delay:-12s}
+@media (prefers-reduced-motion:reduce){#nySnow{display:none!important}}
+/* Наряженная кнопка «+»: красный шарик с золотой петелькой */
+html[data-look=newyear] .fab{position:relative;background:linear-gradient(165deg,#e8514f,#a10f0f);box-shadow:0 10px 24px rgba(168,20,20,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+html[data-look=newyear] .fab::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#ffd54f;box-shadow:0 0 0 2.5px #fff,0 1px 2px rgba(0,0,0,.25)}
 .wsum{font-size:15px;color:var(--muted);padding:10px 4px 0}
 
 /* Поиск */
@@ -156,6 +180,8 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 .snav .sp{min-width:80px}
 .snav button:last-child{text-align:right;font-weight:600}
 .snav b{font-size:17px}
+#wPer{display:flex;align-items:center;justify-content:center}
+#wPer svg{width:20px;height:20px}
 
 /* Новая трата / правка */
 .amtbox{text-align:center;padding:8px 0 10px}
@@ -227,6 +253,11 @@ h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:0 0 12px;white-spa
 /* Алерт в стиле iOS */
 .alert-ov{align-items:center;padding:16px;z-index:60}
 .alert{width:270px;max-width:100%;background:var(--card);border-radius:16px;overflow:hidden;text-align:center;transform:scale(1.08);transition:transform .2s}
+.alert.wide{width:320px}
+.alert .af input[type=date]{font-size:15px;line-height:34px;padding:0 6px;color-scheme:light}
+.alert .af input[type=date]::-webkit-calendar-picker-indicator{opacity:.6;margin-left:2px}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .alert .af input[type=date]{color-scheme:dark}}
+html[data-theme=dark] .alert .af input[type=date]{color-scheme:dark}
 .ov.open .alert{transform:none}
 .alert .ab{padding:19px 16px 16px}
 .alert .at{font-weight:600}
@@ -624,9 +655,9 @@ html[data-look=bill] .rc-in{background-image:radial-gradient(circle at 50% 120%,
 [data-look="lilac"]{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;--lr:22px;--lb:0 solid transparent;--ls:none;--lt:11px;--lts:none;--lf:14px;--lfb:0 solid transparent;--lbtn:16px;--lbb:0 solid transparent;--lbs:none;--lpill:999px;--lpb:0 solid transparent;--lsh:30px;--bg:#f3f0fb;--card:#fff;--fill:rgba(118,118,128,.12);--text:#000;--muted:rgba(60,60,67,.6);--sep:rgba(60,60,67,.16);--accent:#7048e8;--accent-rgb:112,72,232;--red:#ff3b30;--green:#248a3d;--shade:rgba(0,0,0,.3);--glass:rgba(255,255,255,.76);--glass-line:rgba(255,255,255,.75);--lift:0 10px 30px rgba(0,0,0,.12);--glow-a:.16;--on:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-look="lilac"],:root:not([data-theme="light"])[data-look="lilac"]{--bg:#0d0a14;--card:#1b1527;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#9775fa;--accent-rgb:151,117,250;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}}
 :root[data-theme="dark"] [data-look="lilac"],:root[data-theme="dark"][data-look="lilac"]{--bg:#0d0a14;--card:#1b1527;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#9775fa;--accent-rgb:151,117,250;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}
-[data-look="newyear"]{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;--lr:22px;--lb:0 solid transparent;--ls:none;--lt:11px;--lts:none;--lf:14px;--lfb:0 solid transparent;--lbtn:16px;--lbb:0 solid transparent;--lbs:none;--lpill:999px;--lpb:0 solid transparent;--lsh:30px;--bg:#f5f7f6;--card:#fff;--fill:rgba(118,118,128,.12);--text:#000;--muted:rgba(60,60,67,.6);--sep:rgba(60,60,67,.16);--accent:#a8750f;--accent-rgb:168,117,15;--red:#ff3b30;--green:#248a3d;--shade:rgba(0,0,0,.3);--glass:rgba(255,255,255,.76);--glass-line:rgba(255,255,255,.75);--lift:0 10px 30px rgba(0,0,0,.12);--glow-a:.16;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-look="newyear"],:root:not([data-theme="light"])[data-look="newyear"]{--bg:#071a12;--card:#102a1c;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#ffd54f;--accent-rgb:255,213,79;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}}
-:root[data-theme="dark"] [data-look="newyear"],:root[data-theme="dark"][data-look="newyear"]{--bg:#071a12;--card:#102a1c;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#ffd54f;--accent-rgb:255,213,79;--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}
+[data-look="newyear"]{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;--lr:22px;--lb:0 solid transparent;--ls:none;--lt:11px;--lts:none;--lf:14px;--lfb:0 solid transparent;--lbtn:16px;--lbb:0 solid transparent;--lbs:none;--lpill:999px;--lpb:0 solid transparent;--lsh:30px;--bg:#eef6f9;--card:#fff;--fill:rgba(118,118,128,.12);--text:#000;--muted:rgba(60,60,67,.6);--sep:rgba(60,60,67,.16);--accent:#c81e1e;--accent-rgb:200,30,30;--ny-flake:rgba(18,64,92,.42);--red:#ff3b30;--green:#248a3d;--shade:rgba(0,0,0,.3);--glass:rgba(255,255,255,.76);--glass-line:rgba(255,255,255,.75);--lift:0 10px 30px rgba(0,0,0,.12);--glow-a:.16;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-look="newyear"],:root:not([data-theme="light"])[data-look="newyear"]{--bg:#071a12;--card:#102a1c;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#ffd54f;--accent-rgb:255,213,79;--ny-flake:rgba(255,255,255,.92);--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}}
+:root[data-theme="dark"] [data-look="newyear"],:root[data-theme="dark"][data-look="newyear"]{--bg:#071a12;--card:#102a1c;--fill:rgba(118,118,128,.24);--text:#fff;--muted:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--accent:#ffd54f;--accent-rgb:255,213,79;--ny-flake:rgba(255,255,255,.92);--red:#ff453a;--green:#30d158;--shade:rgba(0,0,0,.55);--glass:rgba(44,44,48,.72);--glass-line:rgba(255,255,255,.14);--lift:0 10px 30px rgba(0,0,0,.55);--glow-a:.3;--on:#fff;color-scheme:dark}
 [data-look="check"]{--sans:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Roboto Mono","DejaVu Sans Mono",Consolas,monospace;--round:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Roboto Mono","DejaVu Sans Mono",Consolas,monospace;--lr:3px;--lb:0 solid transparent;--ls:none;--lt:3px;--lts:none;--lf:3px;--lfb:1px dashed var(--sep);--lbtn:3px;--lbb:0 solid transparent;--lbs:none;--lpill:3px;--lpb:1px dashed var(--sep);--lsh:10px;--lfab:5px;--bg:#dddbd5;--card:#fcfbf8;--fill:rgba(23,25,27,.07);--text:#17191b;--muted:rgba(23,25,27,.64);--sep:rgba(23,25,27,.3);--accent:#17191b;--accent-rgb:23,25,27;--red:#d5301e;--green:#23764a;--shade:rgba(20,20,18,.45);--glass:rgba(252,251,248,.97);--glass-line:rgba(23,25,27,.45);--lift:none;--glow-a:0;--on:#fcfbf8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-look="check"],:root:not([data-theme="light"])[data-look="check"]{--bg:#0f100f;--card:#1b1d1b;--fill:rgba(236,235,228,.08);--text:#ecebe4;--muted:rgba(236,235,228,.62);--sep:rgba(236,235,228,.3);--accent:#ecebe4;--accent-rgb:236,235,228;--red:#ff6a55;--green:#5fd39b;--shade:rgba(0,0,0,.62);--glass:rgba(27,29,27,.97);--glass-line:rgba(236,235,228,.4);--lift:none;--glow-a:0;--on:#1b1d1b;color-scheme:dark}}
 :root[data-theme="dark"] [data-look="check"],:root[data-theme="dark"][data-look="check"]{--bg:#0f100f;--card:#1b1d1b;--fill:rgba(236,235,228,.08);--text:#ecebe4;--muted:rgba(236,235,228,.62);--sep:rgba(236,235,228,.3);--accent:#ecebe4;--accent-rgb:236,235,228;--red:#ff6a55;--green:#5fd39b;--shade:rgba(0,0,0,.62);--glass:rgba(27,29,27,.97);--glass-line:rgba(236,235,228,.4);--lift:none;--glow-a:0;--on:#1b1d1b;color-scheme:dark}
@@ -862,10 +893,39 @@ html[data-look=bill] .grab{background:var(--sep)}
 .lp-s[data-look=bill] .lp-g{position:absolute}
 .lp-s[data-look=bill] .lp-f{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--accent)}
 /* ===== Новый год: мягкий падающий снег и снежинка у заголовка ===== */
-html[data-look=newyear] body{background-image:radial-gradient(circle,rgba(var(--accent-rgb),.55) 1.4px,transparent 1.6px),radial-gradient(circle,rgba(var(--accent-rgb),.32) 1px,transparent 1.2px);background-size:150px 150px,95px 95px;background-position:0 0,45px 60px;animation:kuSnow 60s linear infinite}
-@keyframes kuSnow{from{background-position:0 0,45px 60px}to{background-position:0 900px,45px 630px}}
+html[data-look=newyear] body{background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.8px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.65) 1.3px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.4) 1px,transparent 1.2px);background-size:170px 170px,110px 110px,70px 70px;background-position:0 0,55px 70px,20px 30px;animation:kuSnow 70s linear infinite,kuTwinkle 3.4s ease-in-out infinite alternate}
+html[data-look=newyear]:not([data-theme=dark]) body{background-image:radial-gradient(circle,rgba(var(--accent-rgb),.5) 1.8px,transparent 2px),radial-gradient(circle,rgba(30,90,60,.4) 1.3px,transparent 1.5px),radial-gradient(circle,rgba(var(--accent-rgb),.3) 1px,transparent 1.2px)}
+@keyframes kuSnow{from{background-position:0 0,55px 70px,20px 30px}to{background-position:0 1020px,55px 770px,20px 630px}}
+@keyframes kuTwinkle{from{opacity:.75}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html[data-look=newyear] body{animation:none}}
 html[data-look=newyear] h1::after{content:" ❆";color:var(--accent)}
+html[data-look=newyear] .wcard:not(.add)::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 4% 0%,#fff 0 8px,transparent 8.5px),
+    radial-gradient(circle at 18% 0%,#fff 0 10px,transparent 10.5px),
+    radial-gradient(circle at 34% 0%,#fff 0 8px,transparent 8.5px),
+    radial-gradient(circle at 50% 0%,#fff 0 10px,transparent 10.5px),
+    radial-gradient(circle at 66% 0%,#fff 0 8px,transparent 8.5px),
+    radial-gradient(circle at 82% 0%,#fff 0 10px,transparent 10.5px),
+    radial-gradient(circle at 96% 0%,#fff 0 8px,transparent 8.5px),
+    radial-gradient(circle at 11% 0%,rgba(190,220,235,.55) 0 13px,transparent 13.5px),
+    radial-gradient(circle at 42% 0%,rgba(190,220,235,.55) 0 13px,transparent 13.5px),
+    radial-gradient(circle at 74% 0%,rgba(190,220,235,.55) 0 13px,transparent 13.5px),
+    radial-gradient(circle at 90% 36%,rgba(255,255,255,.7) 0 1.8px,transparent 2.2px),
+    radial-gradient(circle at 12% 32%,rgba(255,255,255,.55) 0 1.4px,transparent 1.8px),
+    radial-gradient(circle at 58% 24%,rgba(255,255,255,.45) 0 1.3px,transparent 1.7px),
+    radial-gradient(circle at 34% 50%,rgba(255,255,255,.55) 0 1.6px,transparent 2px),
+    radial-gradient(circle at 78% 52%,rgba(255,255,255,.4) 0 1.2px,transparent 1.6px),
+    radial-gradient(circle at 22% 64%,rgba(255,255,255,.5) 0 1.4px,transparent 1.8px),
+    radial-gradient(circle at 95% 64%,rgba(255,255,255,.4) 0 1.3px,transparent 1.7px);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.1))}
+html[data-look=newyear] .wcard:not(.add)::after{
+  background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.26),transparent 55%),
+    radial-gradient(circle at 86% 46%,rgba(255,255,255,.85) 0 1.6px,transparent 2.1px),
+    radial-gradient(circle at 30% 58%,rgba(255,255,255,.75) 0 1.4px,transparent 1.9px);
+  animation:nyCardTwinkle 2.6s ease-in-out infinite alternate}
+@keyframes nyCardTwinkle{from{opacity:.6}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-look=newyear] .wcard:not(.add)::after{animation:none}}
 /* LOOKS:END */
 </style>
 </head>
@@ -989,6 +1049,19 @@ html[data-look=newyear] h1::after{content:" ❆";color:var(--accent)}
 
 </div>
 
+<div id="nySnow" aria-hidden="true"><span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span><span>❆</span></div>
+<div id="nySnowman" aria-hidden="true"><svg viewBox="0 0 64 84" width="100%" height="100%">
+  <ellipse cx="32" cy="80" rx="15" ry="4" fill="rgba(0,0,0,.14)"/>
+  <path d="M19 64c0-9 6-15 13-15s13 6 13 15-6 10-13 10-13-1-13-10z" fill="#fff" stroke="#dbe9ef" stroke-width="1"/>
+  <circle cx="32" cy="38" r="12.5" fill="#fff" stroke="#dbe9ef" stroke-width="1"/>
+  <circle cx="32" cy="17" r="9" fill="#fff" stroke="#dbe9ef" stroke-width="1"/>
+  <path d="M16 55l-9-4M16 58l-10 1M48 55l9-4M48 58l10 1" stroke="#8a5a34" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="46" r="1.6" fill="#2b2b2b"/><circle cx="32" cy="54" r="1.6" fill="#2b2b2b"/><circle cx="32" cy="62" r="1.6" fill="#2b2b2b"/>
+  <circle cx="28.3" cy="15" r="1.3" fill="#2b2b2b"/><circle cx="35.7" cy="15" r="1.3" fill="#2b2b2b"/>
+  <path d="M32 18.5l5.5 1.7-5.5 1.3z" fill="#e8822c"/>
+  <path d="M23 9c3-3 15-3 18 0-2 3.5-16 3.5-18 0z" fill="#c81e1e"/><rect x="21" y="8.3" width="22" height="2.6" rx="1.3" fill="#fff"/><circle cx="42.5" cy="5" r="2.4" fill="#fff"/>
+  <path d="M24 26c6 2.6 10 2.6 16 0v4.2c-6 2.4-10 2.4-16 0z" fill="#c81e1e"/><path d="M24 27.2l16-3.6M24 29l16-3.6" stroke="#fff" stroke-width=".8" opacity=".8"/>
+</svg></div>
 <nav class="dock">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></svg><span>Обзор</span></button>
@@ -1060,7 +1133,7 @@ html[data-look=newyear] h1::after{content:" ❆";color:var(--accent)}
 <div class="ov" id="wheelOv">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
     <div class="grab"></div>
-    <div class="snav"><span class="sp"></span><b id="wTitle"></b><button id="wClose">Готово</button></div>
+    <div class="snav"><button id="wPer" aria-label="Период"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><b id="wTitle"></b><button id="wClose">Готово</button></div>
     <div class="wbox"><div class="wheel" id="wheel"><svg id="wsvg" viewBox="0 0 220 220" role="group" aria-label="Траты по категориям"></svg><div class="wmid" id="wmid" aria-live="polite"></div></div></div>
     <div class="group" id="wLegend"></div>
     <div class="group gap14" id="wAvg"></div>
@@ -1193,8 +1266,9 @@ let curDlg=null; // открытый сейчас алерт: блокировк
 function dlg({title,text='',fields=[],ok='OK',danger=false,noCancel=false,extra=null}){
   return new Promise(res=>{
     $('dTitle').textContent=title;$('dText').textContent=text;$('dText').hidden=!text;
+    $('dlg').querySelector('.alert').classList.toggle('wide',fields.some(f=>f.date));
     $('dFields').innerHTML=fields.map((f,i)=>`${f.label?`<label for="dF${i}">${esc(f.label)}</label>`:''}
-      <input id="dF${i}" ${f.num?'type="number" inputmode="decimal"':'type="text"'} placeholder="${esc(f.ph||'')}" value="${esc(f.val??'')}">`).join('');
+      <input id="dF${i}" ${f.date?'type="date"':f.num?'type="number" inputmode="decimal"':'type="text"'} placeholder="${esc(f.ph||'')}" value="${esc(f.val??'')}">`).join('');
     $('dFields').hidden=!fields.length;
     $('dBtns').innerHTML=(noCancel?'':'<button data-a="c">Отмена</button>')
       +`<button data-a="ok" class="b${danger?' d':''}">${esc(ok)}</button>`
@@ -1653,8 +1727,25 @@ function passF(i){
   else if(F.cat&&(!isExp(i)||i.cat!==F.cat))return false;
   if(F.cats&&F.cats.length&&!(isExp(i)&&F.cats.includes(i.cat)))return false;
   if(F.wal&&(isTr(i)?i.from!==F.wal&&i.to!==F.wal:i.wallet!==F.wal))return false;
-  if(F.per){const d=new Date(i.date).getDate();if(F.per==='1'?d>15:d<16)return false}
+  if(F.per){
+    if(typeof F.per==='object'){if(i.date<F.per.from||i.date>F.per.to)return false}
+    else{const d=new Date(i.date).getDate();if(F.per==='1'?d>15:d<16)return false}
+  }
   return true;
+}
+// Форматируем диапазон дат для подписи и для строки фильтра
+const rangeLabel=r=>{const a=new Date(r.from),b=new Date(r.to),sameY=a.getFullYear()===b.getFullYear();
+  const f=(d,y)=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:y?'numeric':undefined});
+  return f(a,!sameY)+' – '+f(b,true)};
+const isoDate=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// Календарики для своих дат: возвращает {from,to} или null, если отменили
+async function pickRange(defFrom,defTo){
+  const v=await dlg({title:'Выбрать период',fields:[{label:'С какого числа',date:true,val:isoDate(defFrom)},{label:'По какое число',date:true,val:isoDate(defTo)}],ok:'Готово'});
+  if(!v)return null;
+  if(!v[0]||!v[1]){await info('Укажи обе даты.');return null}
+  const from=new Date(v[0]+'T00:00:00').getTime(),to=new Date(v[1]+'T23:59:59').getTime();
+  if(from>to){await info('Дата начала позже даты конца — поменяй местами.');return null}
+  return {from,to};
 }
 const DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
 const CHK=svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3).replace('<svg','<svg class="chk"');
@@ -1663,7 +1754,7 @@ const TR_TILE=`<span class="ic" style="background:#5e5ce6">${svgI('<path d="M4 8
 function renderFbar(){
   const cn=F.cats&&F.cats.length?'Категорий: '+F.cats.length:F.cat==='@in'?'Пополнения':F.cat==='@tr'?'Переводы':F.cat;
   const wn=F.wal?((wById(F.wal)||{}).name||'Кошелёк'):'';
-  const pn={'1':'1–15 числа','2':'С 16 числа'}[F.per]||'';
+  const pn=F.per&&typeof F.per==='object'?rangeLabel(F.per):({'1':'1–15 числа','2':'С 16 числа'}[F.per]||'');
   const pills=[['cat','Категория',cn],...(wallets.length>1||F.wal?[['wal','Кошелёк',wn]]:[]),['per','Период',pn]];
   $('fbar').innerHTML=pills.map(([k,l,v])=>`<button class="fp${v?' on':''}" data-f="${k}"><span>${esc(v||l)}</span>${DOWN}</button>`).join('')+(anyF()?'<button class="fp x" data-f="x">Сбросить</button>':'');
   $('fbar').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>pickFilter(b.dataset.f));
@@ -1678,9 +1769,17 @@ async function pickFilter(k){
     if(st.all.some(isTr))options.push({v:'@tr',t:'Переводы',icon:TR_TILE});
     if(F.cat&&!options.some(o=>o.v===F.cat))options.push({v:F.cat,t:F.cat==='@in'?'Пополнения':F.cat==='@tr'?'Переводы':F.cat});
   }else if(k==='wal'){title='Кошелёк';options=[{v:'',t:'Все кошельки'},...wallets.map(w=>({v:w.id,t:w.name}))]}
-  else{title='Период';options=[{v:'',t:'Весь месяц'},{v:'1',t:'1–15 числа'},{v:'2',t:'С 16 числа до конца месяца'}]}
-  const r=await choose({title,options,value:F[k]});
+  else{title='Период';options=[{v:'',t:'Весь месяц'},{v:'1',t:'1–15 числа'},{v:'2',t:'С 16 числа до конца месяца'},{v:'@range',t:F.per&&typeof F.per==='object'?rangeLabel(F.per):'Свои даты…',icon:svgI(ICO.cal,2.4)}]}
+  const curVal=k==='per'&&typeof F.per==='object'?'@range':F[k];
+  const r=await choose({title,options,value:curVal});
   if(r===null)return;
+  if(r==='@range'){
+    const now=new Date(),isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();
+    const def=(F.per&&typeof F.per==='object')?F.per:{from:new Date(cur.getFullYear(),cur.getMonth(),1).getTime(),to:isCur?now.getTime():new Date(cur.getFullYear(),cur.getMonth()+1,0).getTime()};
+    const rg=await pickRange(def.from,def.to);
+    if(rg)F.per=rg;
+    renderHistory();return;
+  }
   if(r==='@multi'){ // отмечаем категории по одной, «Готово» применяет
     const st=monthStats(),sel=new Set(F.cats||[]);
     for(;;){
@@ -1709,8 +1808,9 @@ function choose({title,options,value}){
   });
 }
 function renderHistory(){
-  const st=monthStats(),f=q.trim().toLowerCase();
-  let list=st.all.filter(passF);
+  const ranged=F.per&&typeof F.per==='object';
+  const st=ranged?null:monthStats(),f=q.trim().toLowerCase();
+  let list=(ranged?items:st.all).filter(passF);
   if(f){const am=f.match(/^([<>])\s*(\d+(?:[.,]\d+)?)$/);if(am){const n=num(am[2]);list=list.filter(i=>am[1]==='>'?i.amount>=n:i.amount<=n)}else list=list.filter(i=>(i.cat+' '+(i.note||'')).toLowerCase().includes(f))}
   const exp=list.filter(isExp),inc=list.filter(isIn);
   const sum=exp.reduce((s,i)=>s+i.amount,0),incSum=inc.reduce((s,i)=>s+i.amount,0);
@@ -2257,24 +2357,28 @@ buildKeys($('keys'),press);buildKeys($('kKeys'),kPress);
 
 /* Колесо трат: открывается по нажатию на «Потрачено за месяц» */
 const WR=86,WC=2*Math.PI*WR,REST='__rest__';
-let wSel=null,wParts=[],wSum=0;
+let wSel=null,wParts=[],wSum=0,wRange=null;
+function rangeStats(from,to){
+  const all=items.filter(i=>i.date>=from&&i.date<=to).sort((a,b)=>b.date-a.date);
+  const m=all.filter(isExp),sum=m.reduce((s,i)=>s+i.amount,0);
+  const inc=all.filter(i=>isIn(i)&&i.inc).reduce((s,i)=>s+i.amount,0);
+  const by={},cnt={};m.forEach(i=>{by[i.cat]=(by[i.cat]||0)+i.amount;cnt[i.cat]=(cnt[i.cat]||0)+1});
+  return {all,m,sum,arr:Object.entries(by).sort((a,b)=>b[1]-a[1]),cnt,inc};
+}
 const pct=(v,s)=>{const p=s?v/s*100:0;return p>0&&p<1?'<1%':Math.round(p)+'%'};
 function pluralC(n){const a=n%10,b=n%100;if(a===1&&b!==11)return'категория';if(a>=2&&a<=4&&(b<10||b>=20))return'категории';return'категорий'}
 // Не больше шести частей: мелкий хвост сворачивается в «Остальное», подробности остаются в списке категорий
 function wheelParts({arr,cnt}){
-  const parts=arr.map(([c,v])=>({id:c,name:c,v,n:cnt[c],rest:false}));
-  if(parts.length<=6)return parts;
-  const tail=parts.slice(5);
-  return [...parts.slice(0,5),{id:REST,name:'Остальное',v:tail.reduce((s,p)=>s+p.v,0),n:tail.reduce((s,p)=>s+p.n,0),cats:tail.length,rest:true}];
+  return arr.map(([c,v])=>({id:c,name:c,v,n:cnt[c],rest:false})); // показываем все категории без исключений, без «Остального»
 }
 const partColor=p=>p.rest?'var(--muted)':catColor(p.id);
 const partIcon=p=>p.rest?`<span class="ic" style="background:var(--muted)">${svgI(ICON_LIB.dots)}</span>`:catIcon(p.id);
 
 function renderWheel(){
-  const st=monthStats();
+  const st=wRange?rangeStats(wRange.from,wRange.to):monthStats();
   wSum=st.sum;wParts=wheelParts(st);
-  const mn=cur.toLocaleDateString('ru-RU',{month:'long'});
-  $('wTitle').textContent=mn.charAt(0).toUpperCase()+mn.slice(1)+' '+cur.getFullYear();
+  if(wRange)$('wTitle').textContent=rangeLabel(wRange);
+  else{const mn=cur.toLocaleDateString('ru-RU',{month:'long'});$('wTitle').textContent=mn.charAt(0).toUpperCase()+mn.slice(1)+' '+cur.getFullYear()}
   const gap=wParts.length>1?2:0;
   let acc=0;
   $('wsvg').innerHTML=`<circle class="trk" cx="110" cy="110" r="${WR}"/>`+wParts.map((p,i)=>{
@@ -2284,11 +2388,11 @@ function renderWheel(){
   $('wLegend').innerHTML=wParts.length?wParts.map(p=>`<button class="cell" data-c="${esc(p.id)}">${partIcon(p)}<div class="body"><div class="t"><div>${esc(p.name)}</div>
     <div class="m">${p.rest?p.cats+' '+pluralC(p.cats):p.n+' '+plural(p.n)}</div></div><div class="v num">${fmt(p.v)}<div class="m">${pct(p.v,wSum)}</div></div></div></button>`).join('')
     :'<div class="empty">Добавь первую трату, и здесь появится колесо</div>';
-  const now=new Date();
-  const isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();
-  const days=isCur?now.getDate():new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+  let days;
+  if(wRange)days=Math.round((wRange.to-wRange.from)/864e5)+1;
+  else{const now=new Date(),isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();days=isCur?now.getDate():new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate()}
   $('wAvg').hidden=!wParts.length;
-  $('wAvg').innerHTML=`<div class="cell"><div class="body"><div class="t">В среднем в день</div><div class="v num">${fmt(wSum/days)}</div></div></div>`;
+  $('wAvg').innerHTML=`<div class="cell"><div class="body"><div class="t">В среднем в день</div><div class="v num">${fmt(wSum/Math.max(days,1))}</div></div></div>`;
   paintWheel();
 }
 function paintWheel(){
@@ -2299,12 +2403,22 @@ function paintWheel(){
   const val=hit?hit.v:wSum;
   const s=Math.round(val).toLocaleString('ru-RU');
   const label=hit?`<i style="background:${partColor(hit)}"></i><span>${esc(hit.name)}</span>`:'<span>Потрачено</span>';
-  const sub=hit?`${pct(hit.v,wSum)} всех трат`:(wParts.length?`${stCount()} ${plural(stCount())}`:'Пока нет трат');
+  const totalN=wParts.reduce((s,p)=>s+p.n,0);
+  const sub=hit?`${pct(hit.v,wSum)} всех трат`:(wParts.length?`${totalN} ${plural(totalN)}`:'Пока нет трат');
   $('wmid').innerHTML=`<div class="wl">${label}</div><div class="wv num" style="font-size:${s.length<=6?36:s.length<=8?30:24}px">${s}<small>₽</small></div><div class="wp">${esc(sub)}</div>`;
 }
 const stCount=()=>monthStats().m.length;
 function wheelSelect(id){wSel=(id&&id!==wSel)?id:null;paintWheel()}
 function openWheel(){wSel=null;renderWheel();$('wheelOv').classList.add('open')}
+$('wPer').onclick=async()=>{
+  const r=await choose({title:'Период',options:[{v:'month',t:'Этот месяц'},{v:'@range',t:wRange?rangeLabel(wRange):'Свои даты…',icon:svgI(ICO.cal,2.4)}],value:wRange?'@range':'month'});
+  if(r===null)return;
+  if(r==='month'){wRange=null;renderWheel();return}
+  const now=new Date(),isCur=cur.getFullYear()===now.getFullYear()&&cur.getMonth()===now.getMonth();
+  const def=wRange||{from:new Date(cur.getFullYear(),cur.getMonth(),1).getTime(),to:isCur?now.getTime():new Date(cur.getFullYear(),cur.getMonth()+1,0).getTime()};
+  const rg=await pickRange(def.from,def.to);
+  if(rg){wRange=rg;renderWheel()}
+};
 function closeWheel(){$('wheelOv').classList.remove('open')}
 $('hero').onclick=openWheel;
 $('hero').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWheel()}};
